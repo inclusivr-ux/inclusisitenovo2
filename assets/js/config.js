@@ -32,7 +32,7 @@ window.INCLUSIVR_CONFIG = {
     destinoBotaoComprar: 'loja',
     mostrarPreco: true,
     /* Preço fora de campanha (o de campanha fica em "campanha.preco", mais abaixo). */
-    preco: { de: '', por: 'R$ 149,90' },
+    preco: { de: '', por: 'R$ 179,90' },
     /* Nota embaixo do preço, fora da campanha. Depois de 30/11, o cupom IGOR volta a dar
        só frete grátis (briefing da Matraca). Deixe '' para não mostrar nada. */
     notaPreco: 'Use o cupom IGOR e ganhe frete grátis. O valor final aparece na loja.',
@@ -45,7 +45,7 @@ window.INCLUSIVR_CONFIG = {
 
   /* ---------------------------------------------------------------------------
      CAMPANHA: BLACK NOVEMBER 2026 (briefing da Matraca, 21/10/2026)
-     Com o cupom IGOR, o livro sai de R$ 149,90 por R$ 99,90, de 1/11 às 0h até
+     Com o cupom IGOR, o livro sai de R$ 179,90 por R$ 99,90, de 1/11 às 0h até
      30/11 às 23h59. Um cupom por pedido; vale para qualquer pessoa.
      Durante a campanha aparecem: o selo nos botões "Comprar", a placa por cima da
      arte do livro, o bloco do cupom com o marca-páginas de presente e o prêmio do
@@ -62,10 +62,10 @@ window.INCLUSIVR_CONFIG = {
     fim: '2026-12-31T23:59:59-03:00',
     cupom: 'IGOR',
     /* Durante a campanha, o preço mostrado no site muda para este: */
-    preco: { de: 'R$ 149,90', por: 'R$ 99,90' },
+    preco: { de: 'R$ 179,90', por: 'R$ 99,90' },
     /* O cupom aparece em destaque ao lado do preço ("com o cupom IGOR"); a nota completa a informação. */
     notaPreco: 'Um cupom por pedido. O valor final aparece na loja.',
-    chamada: 'Natal em Signária: com o cupom {cupom}, o livro sai de R$ 149,90 por R$ 99,90 até 31 de dezembro.',
+    chamada: 'Natal em Signária: com o cupom {cupom}, o livro sai de R$ 179,90 por R$ 99,90 até 31 de dezembro.',
     cupomHistoria: '{cupom} é o cupom do artista: quem compra com ele apoia o Igor Bucioli, o artista surdo que desenhou o livro.',
     /* Caixa da campanha no botão "Livro SinalizaAção" do topo do início:
        'abaixo' = logo abaixo do botão (pedido de 28/10); 'acima' = no canto de cima do botão. */

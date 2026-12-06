@@ -8,7 +8,7 @@ Camada de Natal "Natal em Signária" do site da InclusiVR. Desde 06/12/2026 ela 
 - Todo o visual fica em `assets/css/natal.css` e `assets/img/natal/` (SVGs próprios). Os enfeites são elementos `aria-hidden` criados pelo `natal.js`, escondidos do leitor de tela e na impressão. As luzinhas piscam devagar, mas ficam paradas se o aparelho pedir "reduzir movimento".
 
 ## Oferta
-Livro por R$ 99,90 com o cupom IGOR ("de R$ 149,90"), configurada em `campanha` no `config.js`. O marca-páginas de Signária vai de presente na promoção (`brinde` no `config.js`, com a frase também no FAQ da página SinalizaAção). A frase de prazo de entrega (`natal.texto`) está vazia.
+Livro por R$ 99,90 com o cupom IGOR ("de R$ 179,90", o mesmo preço da loja desde 06/12/2026), configurada em `campanha` no `config.js`. O marca-páginas de Signária vai de presente na promoção (`brinde` no `config.js`, com a frase também no FAQ da página SinalizaAção). A frase de prazo de entrega (`natal.texto`) está vazia.
 
 ## O que a camada acrescentou ao site
 - Novos: `assets/css/natal.css`, `assets/js/natal.js`, `assets/img/natal/`.
@@ -17,5 +17,4 @@ Livro por R$ 99,90 com o cupom IGOR ("de R$ 149,90"), configurada em `campanha` 
 ## Pendências antes de publicar
 - Aprovação do Igor sobre as ilustrações (gorro da Aia, azevinho do Seu Zé, cachecol da onça, chifres do urso) e da equipe sobre o gorro na logo.
 - Pausa das luzinhas que piscam (critério de acessibilidade WCAG 2.2.2).
-- Preço da loja (R$ 179,90 com cupom de R$ 80) diferente do "de R$ 149,90" do site.
 - A loja (loja.inclusivr.com.br) ainda não tem a camada de Natal.
