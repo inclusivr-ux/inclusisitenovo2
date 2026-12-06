@@ -126,7 +126,7 @@ a:hover { text-decoration-thickness: 3px; }
   .topo__menu.aberto li + li { border-top: 1px solid rgba(203, 148, 255, .16); }
   .topo__menu.aberto a { display: flex; min-height: 56px; font-size: 1.25rem; padding: 0; }
   .topo__menu.aberto a[aria-current="page"]::after { left: 0; right: auto; width: 32px; bottom: 10px; }
-  .topo__menu-extra { display: flex; flex-wrap: wrap; gap: var(--e-3); padding-top: var(--e-5); border-top: 0 !important; }
+  .topo__menu-extra { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--e-3); padding-top: var(--e-5); border-top: 0 !important; }
   .topo__menu-extra .botao { position: relative; }
   .topo__acoes .topo__comprar { display: none; }
   .topo__barra { gap: var(--e-2); }

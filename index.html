@@ -91,15 +91,15 @@
     <div class="cabeca-secao"><p class="sobretitulo">Disponível agora</p><h2 id="titulo-livro-inicio">Um livro para tocar, ver e sinalizar</h2></div>
     <div class="livro-inicio">
       <div class="livro-inicio__video"><figure class="clipe ">
-  <div class="clipe__quadro" style="aspect-ratio: 464 / 824">
-    <video class="clipe__video" controls muted playsinline preload="metadata" poster="assets/img/videos/igor-apresenta-o-livro-capa-720.jpg" width="464" height="824" aria-label="Vídeo: Igor Bucioli apresenta o livro SinalizaAção" data-video data-video-inicio-mudo>
+  <div class="clipe__quadro video-auto" style="aspect-ratio: 464 / 824" data-video-auto>
+    <video class="clipe__video video-auto__video" muted loop playsinline controls preload="metadata" poster="assets/img/videos/igor-apresenta-o-livro-capa-720.jpg" width="464" height="824" aria-label="Vídeo sem som, com legenda em português: o ilustrador Igor Bucioli apresenta o livro SinalizaAção, em LIBRAS.">
       <source src="assets/video/igor-apresenta-o-livro.mp4" type='video/mp4; codecs="avc1.4D401F, mp4a.40.2"'>
       <source src="assets/video/igor-apresenta-o-livro.webm" type='video/webm; codecs="vp9, opus"'>
       <a href="assets/video/igor-apresenta-o-livro.mp4">Assistir ao vídeo: Igor Bucioli apresenta o livro SinalizaAção</a>
     </video>
-    <button class="clipe__play" type="button" data-video-play hidden aria-label="Assistir ao vídeo: Igor Bucioli apresenta o livro SinalizaAção"><span><svg class="icone icone--cheio" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span></button>
+    <button type="button" class="video-auto__botao" data-video-auto-botao hidden aria-label="Pausar o vídeo"><svg class="icone icone-pausa" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6v12M15 6v12"/></svg><svg class="icone icone--cheio icone-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button>
   </div>
-  <figcaption>O ilustrador Igor Bucioli apresenta o livro em LIBRAS, com legenda em português. O vídeo começa sem som; para ouvir a música de fundo, ative o som nos controles.</figcaption>
+  <figcaption>O ilustrador Igor Bucioli apresenta o livro em LIBRAS, com legenda em português. O vídeo toca sem som; use o botão para pausar.</figcaption>
 </figure></div>
       <div class="livro-inicio__texto">
         <p class="livro-inicio__serie"><span class="status status--disponivel">Disponível</span> <span>Coletânea LIBROS</span></p>

@@ -1716,10 +1716,10 @@ ul.vr-projeto__lista { list-style: none; margin: var(--e-5) 0 0; padding: 0; dis
   .app-comprar__livro { justify-self: center; }
   .app-comprar .botao-compra { justify-self: center; }
 }
-/* c) iguana de "Em breve novos jogos": mais para baixo no celular, fora do botão */
+/* c) iguana de "Em breve novos jogos": no celular fica colada no fim do bloco, como no computador (a folga de baixo comporta a altura dela, fora do botão) */
 @media (max-width: 899px) {
-  .vem-secao { padding-bottom: calc(var(--secao-y) + clamp(130px, 38vw, 200px)); }
-  .vem__iguana { bottom: calc(var(--secao-y) * -1 - clamp(40px, 12vw, 70px)); }
+  .vem-secao { padding-bottom: calc(var(--secao-y) + clamp(100px, 30vw, 160px)); }
+  .vem__iguana { bottom: calc((var(--secao-y) + clamp(100px, 30vw, 160px)) * -1); }
 }
 /* d) "Fale com a gente": botão centralizado no celular */
 @media (max-width: 899px) { .fechamento .acoes { justify-content: center; } }
