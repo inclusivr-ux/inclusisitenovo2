@@ -130,7 +130,7 @@
 .livro-inicio { display: grid; gap: var(--e-8); align-items: start; }
 @media (min-width: 860px) { .livro-inicio { grid-template-columns: minmax(240px, 320px) minmax(0, 1fr); gap: clamp(2.5rem, 1rem + 4vw, 5rem); align-items: center; } }
 .livro-inicio__video { width: min(100%, 320px); margin-inline: auto; }
-.livro-inicio__video .clipe__quadro { box-shadow: 0 0 0 3px var(--roxo-profundo), var(--brilho-aqua); }
+.livro-inicio__video .clipe__quadro { box-shadow: var(--brilho-aqua); }
 .livro-inicio__video figcaption { font-size: .875rem; color: var(--texto-suave); }
 .livro-inicio__texto { max-width: 40rem; }
 .livro-inicio__texto > * + * { margin-top: var(--e-4); }
@@ -1306,7 +1306,7 @@ ul.vr-projeto__lista { list-style: none; margin: var(--e-5) 0 0; padding: 0; dis
 }
 /* Bloco de realidade aumentada: vídeo à esquerda, textos mais largos */
 .ar-explica { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: var(--e-8) clamp(2rem, 1rem + 3vw, 4.5rem); align-items: center; }
-.ar-explica__video { width: 100%; aspect-ratio: 464 / 824; border-radius: var(--raio-cartao); box-shadow: 0 0 0 3px var(--roxo-profundo), var(--brilho-aqua); }
+.ar-explica__video { width: 100%; aspect-ratio: 464 / 824; border-radius: var(--raio-cartao); box-shadow: var(--brilho-aqua); }
 .ar-explica__texto { max-width: none; }
 .ar-explica__texto p, .ar-explica__texto li { max-width: none; }
 @media (max-width: 899px) { .ar-explica { grid-template-columns: 1fr; } .ar-explica__video { width: min(100%, 300px); margin-inline: auto; } }
