@@ -14,7 +14,7 @@
  */
 if (!defined('ABSPATH')) exit;
 
-define('IVL_VERSAO', '1.0.7');
+define('IVL_VERSAO', '1.0.8');
 /* false = o visual novo só aparece com ?visual=previa no endereço (para conferir antes). */
 define('IVL_PUBLICO', true);
 const IVL_SITE = 'https://inclusivr.com.br/';
