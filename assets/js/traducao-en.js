@@ -403,6 +403,7 @@
     "Perguntas frequentes": "Frequently asked questions",
     "Como funciona a Black November?": "How does Black November work?",
     "Como funciona a promo de Natal?": "How does the Christmas sale work?",
+    "Na promo de Natal, o livro também vai com um marca-páginas exclusivo de Signária, assinado pelo Igor e pelo Luciano.": "In the Christmas sale, the book also comes with an exclusive Signária bookmark, signed by Igor and Luciano.",
     "De 5 a 31 de dezembro de 2026, use o cupom": "From 5 to 31 December 2026, use the code",
     "De 1º a 30 de novembro de 2026, use o cupom": "From 1 to 30 November 2026, use the code",
     "na loja: o livro sai de R$ 149,90 por R$ 99,90. Vale um cupom por pedido, para qualquer pessoa. IGOR é o cupom do artista: quem compra com ele apoia o Igor Bucioli, que desenhou o livro.": "in the store: the book drops from R$ 149.90 to R$ 99.90. One code per order, and anyone can use it. IGOR is the artist's code: buying with it supports Igor Bucioli, who illustrated the book.",

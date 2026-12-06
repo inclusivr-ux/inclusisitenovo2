@@ -71,7 +71,7 @@ window.INCLUSIVR_CONFIG = {
        'abaixo' = logo abaixo do botão (pedido de 28/10); 'acima' = no canto de cima do botão. */
     seloTopoInicio: 'abaixo',
     /* Presente da campanha (aparece com a imagem do marca-páginas). Deixe '' para esconder. */
-    brinde: ''
+    brinde: 'De presente: um marca-páginas exclusivo de Signária, assinado pelo Igor e pelo Luciano.'
   },
 
   /* Natal: quando as datas de corte da entrega forem definidas, escreva a frase aqui.

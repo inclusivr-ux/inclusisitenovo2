@@ -8,7 +8,7 @@ Camada de Natal "Natal em Signária" do site da InclusiVR. Desde 06/12/2026 ela 
 - Todo o visual fica em `assets/css/natal.css` e `assets/img/natal/` (SVGs próprios). Os enfeites são elementos `aria-hidden` criados pelo `natal.js`, escondidos do leitor de tela e na impressão. As luzinhas piscam devagar, mas ficam paradas se o aparelho pedir "reduzir movimento".
 
 ## Oferta
-Livro por R$ 99,90 com o cupom IGOR ("de R$ 149,90"), configurada em `campanha` no `config.js`. O brinde (`brinde`) está desligado e a frase de prazo de entrega (`natal.texto`) está vazia.
+Livro por R$ 99,90 com o cupom IGOR ("de R$ 149,90"), configurada em `campanha` no `config.js`. O marca-páginas de Signária vai de presente na promoção (`brinde` no `config.js`, com a frase também no FAQ da página SinalizaAção). A frase de prazo de entrega (`natal.texto`) está vazia.
 
 ## O que a camada acrescentou ao site
 - Novos: `assets/css/natal.css`, `assets/js/natal.js`, `assets/img/natal/`.
