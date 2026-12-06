@@ -18,6 +18,7 @@ Uso (precisa de Python 3 e Playwright com Chromium):
 As imagens dos produtos, o CSS do tema e o do WooCommerce continuam vindo da loja no ar.
 """
 import asyncio
+import datetime
 import pathlib
 import re
 
@@ -80,6 +81,8 @@ def limpar(html: str, destino: str) -> str:
 
     # arquivos do plugin -> cópia do repositório
     html = html.replace(PLUGIN, sobe + "servidor/wp-content/mu-plugins/inclusivr-visual/")
+    # o GitHub Pages deixa o navegador guardar o CSS por 10 minutos: um carimbo novo no endereço força a baixar a versão atual
+    html = html.replace("loja.css?ver=", "loja.css?prev=" + datetime.datetime.now().strftime("%Y%m%d%H%M") + "&ver=")
     # links entre as páginas da prévia
     for de, para in sorted({**{k: v for k, v in LINKS_EXTRA.items()}, **PAGINAS}.items(), key=lambda kv: -len(kv[0])):
         alvo = sobe + para if (sobe + para) else "./"
