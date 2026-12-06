@@ -346,13 +346,11 @@ body.ivl-visual { width: auto !important; max-width: none !important; margin: 0 
   background: url("img/natal/azevinho.svg") center / 100% 100% no-repeat; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .4));
 }
 
-/* arte do banner: neve ondulada embaixo com pinheirinhos em cima, e enfeites pendurados (estrelas, pinheirinhos e flocos) caindo sobre a página */
+/* arte do banner: neve ondulada embaixo (sem pinheirinhos em pé) e enfeites pendurados (estrelas, pinheirinhos, bolas e flocos) caindo sobre a página */
 .ivl-natal .box-image { position: relative; margin-bottom: 52px; }
 .ivl-natal .box-image::after {
-  content: ""; position: absolute; z-index: 2; left: 0; right: 0; bottom: -1px; height: calc(var(--neve) + 40px); pointer-events: none;
-  background:
-    url("img/natal/neve-borda.svg") repeat-x 0 100% / 400px var(--neve),
-    url("img/natal/pinheiros.svg") repeat-x 0 calc(100% - var(--neve) + 16px) / 336px 48px;
+  content: ""; position: absolute; z-index: 2; left: 0; right: 0; bottom: -1px; height: var(--neve); pointer-events: none;
+  background: url("img/natal/neve-borda.svg") repeat-x 0 100% / 400px var(--neve);
 }
 .ivl-natal .box-image::before {
   content: ""; position: absolute; z-index: 3; left: 0; right: 0; top: calc(100% - var(--neve)); height: calc(var(--neve) + 70px); pointer-events: none;
@@ -361,7 +359,6 @@ body.ivl-visual { width: auto !important; max-width: none !important; margin: 0 
     url("img/natal/pendentes-b.svg") repeat-x 0 calc(var(--neve) * 29.4 / 40) / 1440px 67px;
 }
 @media (max-width: 759px) {
-  .ivl-natal .box-image::after { background-size: 400px var(--neve), 266px 38px; background-position: 0 100%, 0 calc(100% - var(--neve) + 12px); }
   .ivl-natal .box-image::before { background-size: 1152px 54px, 1152px 54px; }
 }
 
