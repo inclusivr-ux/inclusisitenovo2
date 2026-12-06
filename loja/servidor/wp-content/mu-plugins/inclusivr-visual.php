@@ -23,6 +23,7 @@ const IVL_CAMPANHA = [
     'promo'   => 'promo de Natal',       /* nos textos corridos: "o desconto da promo de Natal..." */
     'selo_faixa' => 'Promo de Natal!',   /* texto do selo vermelho da faixa do topo (sem esta chave, usa 'nome') */
     'rotulo'  => 'Promoção de Natal',    /* leitor de tela (aria-label da faixa) */
+    'boas_festas' => 'Feliz Natal da equipe InclusiVR!', /* recado no rodapé, só com o tema natal */
     'tema'    => 'natal',               /* enfeites do CSS (classe ivl-natal no body); outra palavra = sem enfeites */
     'cupom'   => 'IGOR',
     'produto' => 16,
@@ -174,9 +175,11 @@ add_action('wp', function () {
         $logo = WPMU_PLUGIN_URL . '/inclusivr-visual/img/';
         $loja = home_url('/');
         echo '<div class="ivl-rodape"><div class="ivl-rodape__dentro">'
-            . '<div class="ivl-rodape__marca"><a href="' . esc_url(IVL_SITE) . '"><picture><source type="image/webp" srcset="' . esc_url($logo . 'inclusivr-branco-ciano-horizontal-120.webp') . ' 1x, ' . esc_url($logo . 'inclusivr-branco-ciano-horizontal-180.webp') . ' 1.5x">'
-            . '<img src="' . esc_url($logo . 'inclusivr-branco-ciano-horizontal-120.png') . '" width="218" height="60" alt="InclusiVR, site da empresa" loading="lazy"></picture></a>'
-            . '<p>Conectando mundos por meio das línguas de sinais e tecnologia.</p></div>'
+            . '<div class="ivl-rodape__marca"><a href="' . esc_url(IVL_SITE) . '"><picture><source type="image/webp" srcset="' . esc_url($logo . 'inclusivr-branco-ciano-240.webp') . ' 1x, ' . esc_url($logo . 'inclusivr-branco-ciano-420.webp') . ' 1.75x">'
+            . '<img src="' . esc_url($logo . 'inclusivr-branco-ciano-240.png') . '" width="128" height="178" alt="InclusiVR, site da empresa" loading="lazy"></picture></a>'
+            . '<p>Conectando mundos por meio das línguas de sinais e tecnologia.</p>'
+            . ($c && (IVL_CAMPANHA['tema'] ?? '') === 'natal' ? '<p class="ivl-rodape__natal">' . esc_html(IVL_CAMPANHA['boas_festas'] ?? 'Feliz Natal da equipe InclusiVR!') . '</p>' : '')
+            . '</div>'
             . '<nav class="ivl-rodape__col" aria-label="Loja"><p class="ivl-rodape__titulo">Loja</p><ul>'
             . '<li><a href="' . esc_url($loja) . '">Início da loja</a></li>'
             . '<li><a href="' . esc_url(wc_get_cart_url()) . '">Carrinho</a></li>'

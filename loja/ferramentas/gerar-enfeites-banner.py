@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera loja/servidor/.../inclusivr-visual/img/natal/banner-enfeites.svg.
+"""Gera loja/servidor/.../inclusivr-visual/img/natal/banner-enfeites.svg (e banner-abelha.svg e banner-azevinho.svg).
 
 O SVG tem o mesmo tamanho do banner (2160 x 480) e é usado como SEGUNDA camada de fundo
 do banner (mesmo "cover" e mesma posição), então cada enfeite fica sempre sobre o personagem,
@@ -14,6 +14,7 @@ NATAL = RAIZ / "assets/img/natal"
 PASTA = RAIZ / "loja/servidor/wp-content/mu-plugins/inclusivr-visual/img/natal"
 SAIDA = PASTA / "banner-enfeites.svg"
 SAIDA_ABELHA = PASTA / "banner-abelha.svg"   # abelha (separada do banner por separar-abelha.py) + tiara: flutua no CSS
+SAIDA_AZEVINHO = PASTA / "banner-azevinho.svg"  # azevinho da orelha do elefante: camada à parte, por cima do elefante animado (gerar-elefante-banner.py)
 
 def desenho(nome, x, y, w, rot=0, pivo=(0.5, 0.5), sufixo=""):
     """Põe um SVG do site (pelo nome) na posição x, y, com largura w; rot em graus em volta do pivô (fração da caixa)."""
@@ -82,8 +83,8 @@ neve.append('</g>')
 if NEVE_ELEFANTE:
     partes.append("".join(neve))
 
-# Elefante: azevinho (folhas e frutinhas do site) preso na orelha, como uma presilha
-partes.append(desenho("azevinho", 1391, 243, 46, rot=-22, sufixo="az-"))
+# Elefante: azevinho (folhas e frutinhas do site) preso na orelha, como uma presilha (vai em arquivo à parte, para ficar por cima do elefante)
+azevinho = desenho("azevinho", 1391, 243, 46, rot=-22, sufixo="az-")
 
 # Flocos de neve no céu azul do banner (só nos pedaços de céu, longe dos personagens): (x, y, tamanho, tipo)
 # tipo "f" = floco com seis braços; "p" = pontinho de neve
@@ -127,3 +128,9 @@ svg_abelha = ('<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w
               + tiara + '</svg>\n')
 SAIDA_ABELHA.write_text(svg_abelha, encoding="utf-8")
 print("gerado:", SAIDA_ABELHA.relative_to(RAIZ), len(svg_abelha), "bytes")
+
+svg_az = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2160 480" width="2160" height="480">'
+          '<defs><filter id="sombra" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity=".35"/></filter></defs>'
+          + azevinho + '</svg>\n')
+SAIDA_AZEVINHO.write_text(svg_az, encoding="utf-8")
+print("gerado:", SAIDA_AZEVINHO.relative_to(RAIZ), len(svg_az), "bytes")
