@@ -299,9 +299,50 @@ body.ivl-visual { width: auto !important; max-width: none !important; margin: 0 
 .ivl-visual.woocommerce-checkout .woocommerce-shipping-totals th::before { font-size: .95rem !important; font-weight: 700 !important; color: var(--preto) !important; }
 
 /* Banner novo da loja (Banner 1, cidade de Signaria) - 25/11/2026. Para voltar ao banner antigo, apague este bloco. */
-.ivl-visual .box-image .single-page-img { background-image: url("img/banner-signaria.webp?v=1") !important; background-size: cover !important; background-position: center center !important; background-repeat: no-repeat !important; height: min(22.222vw, 400px) !important; min-height: 150px !important; }
+.ivl-visual .box-image .single-page-img { position: relative; container-type: size; background-image: url("img/banner-sem-elefante.webp?v=1") !important; background-size: cover !important; background-position: center center !important; background-repeat: no-repeat !important; height: min(22.222vw, 400px) !important; min-height: 150px !important; }
 .ivl-visual .box-image .single-page-img::after { display: none !important; }
 @media (max-width: 700px) { .ivl-visual .box-image .single-page-img { height: 170px !important; background-position: 38% center !important; } }
+
+/* Elefante do banner igual ao do site: corpo parado + tromba animada (120 quadros), já no tamanho do banner (loja/ferramentas/gerar-elefante-banner.py),
+   sobre o fundo sem elefante. Vale o ano todo (no Natal o fundo é outro e entra o azevinho, mais abaixo). --k é a escala do "cover" do banner
+   (2160 x 480) em qualquer largura; 1182 / 172 / 237 são a posição do desenho no banner; --fx é a posição horizontal do banner (50 %; 38 % no celular). */
+.ivl-visual .box-image .single-page-img::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  --k: max(calc(100cqw / 2160), calc(100cqh / 480)); --fx: .5;
+  --x0: calc((100cqw - 2160 * var(--k)) * var(--fx)); --y0: calc((100cqh - 480 * var(--k)) * .5);
+  background-repeat: no-repeat;
+  background-image: url("img/ele-banner-tromba.webp?v=1"), url("img/ele-banner-corpo.webp?v=1");
+  background-size: calc(var(--k) * 310) auto, calc(var(--k) * 386) auto;
+  background-position: calc(var(--x0) + var(--k) * 1182) calc(var(--y0) + var(--k) * 237), calc(var(--x0) + var(--k) * 1182) calc(var(--y0) + var(--k) * 172);
+}
+@media (max-width: 700px) { .ivl-visual .box-image .single-page-img::before { --fx: .38; } }
+@media (prefers-reduced-motion: reduce) { .ivl-visual .box-image .single-page-img::before { background-image: url("img/ele-banner-quieta.webp?v=1"), url("img/ele-banner-corpo.webp?v=1"); } }
+
+/* Rabo da onça que balança, como o da onça do site (6 pedaços encadeados, cada um balança com atraso; a ponta dá uma chicotada de gato de vez em quando).
+   O rabo fica embaixo do banner, pendurado sobre a página; ele é colocado por um scriptzinho do inclusivr-visual.php (só fora do Natal, quando a neve cobriria o rabo).
+   A onça do banner é o desenho do site a 82 % (corpo 184 x 413 em 67, 143 do banner): --u = 1 px do desenho original. */
+.ivl-rabo {
+  position: absolute; z-index: 2; pointer-events: none;
+  --k: max(calc(100cqw / 2160), calc(100cqh / 480)); --fx: .5; --u: calc(var(--k) * .8208);
+  left: calc((100cqw - 2160 * var(--k)) * var(--fx) + var(--k) * 64.33); top: calc((100cqh - 480 * var(--k)) * .5 + var(--k) * 454);
+  width: calc(var(--u) * 18.5); height: calc(var(--u) * 83);
+}
+@media (max-width: 700px) { .ivl-rabo { --fx: .38; } }
+.ivl-rabo i { display: block; position: absolute; left: 0; top: 0; width: 100%; transform-origin: 50% 0; transform: rotate(var(--b, 0deg)); }
+.ivl-rabo img { display: block; width: 100%; height: 100%; }
+.ivl-rabo .oc1 { --k2: 0; --amp: 2.2deg; --b: 0deg; top: calc(var(--u) * 0); height: calc(var(--u) * 43.5); }
+.ivl-rabo .oc2 { --k2: 1; --amp: 3deg; --b: 1deg; top: calc(var(--u) * 41.5); height: calc(var(--u) * 44); }
+.ivl-rabo .oc3 { --k2: 2; --amp: 3.6deg; --b: -1deg; top: calc(var(--u) * 42); height: calc(var(--u) * 43.5); }
+.ivl-rabo .oc4 { --k2: 3; --amp: 4.6deg; --b: 2deg; top: calc(var(--u) * 41.5); height: calc(var(--u) * 43.5); }
+.ivl-rabo .oc5 { --k2: 4; --amp: 6deg; --b: -2deg; top: calc(var(--u) * 41.5); height: calc(var(--u) * 44); }
+.ivl-rabo .oc6 { --k2: 5; --amp: 8deg; --b: 3deg; top: calc(var(--u) * 42); height: calc(var(--u) * 41.5); }
+@media (prefers-reduced-motion: no-preference) {
+  .ivl-rabo i { animation: ivl-onca-onda 3.4s ease-in-out infinite; animation-delay: calc(var(--k2) * -.3s); }
+  .ivl-rabo .oc6 { animation: ivl-onca-onda 3.4s ease-in-out infinite, ivl-onca-ponta 6.5s ease-in-out infinite; animation-delay: calc(var(--k2) * -.3s), 0s; }
+  .ivl-rabo .oc5 { animation: ivl-onca-onda 3.4s ease-in-out infinite, ivl-onca-ponta 6.5s ease-in-out infinite; animation-delay: calc(var(--k2) * -.3s), .15s; }
+}
+@keyframes ivl-onca-onda { 0%, 100% { transform: rotate(calc(var(--b) - var(--amp))); } 50% { transform: rotate(calc(var(--b) + var(--amp))); } }
+@keyframes ivl-onca-ponta { 0%, 62%, 100% { rotate: 0deg; } 68% { rotate: 14deg; } 74% { rotate: -12deg; } 80% { rotate: 10deg; } 87% { rotate: -5deg; } }
 
 /* ===========================================================================
    Tema de Natal da loja (campanha "Natal em Signária", de 05/12 a 31/12/2026)
@@ -375,21 +416,15 @@ body.ivl-visual { width: auto !important; max-width: none !important; margin: 0 
 
 /* enfeites na arte do banner: gorro na Aia, tiara de rena na abelha, cachecol na onça e neve no elefante. O SVG tem o mesmo tamanho do banner (2160 x 480)
    e entra como segunda camada de fundo (mesmo cover e mesma posição), então fica sempre sobre os personagens. Gerado por loja/ferramentas/gerar-enfeites-banner.py */
-.ivl-visual.ivl-natal .box-image .single-page-img { position: relative; background-image: url("img/natal/banner-enfeites.svg?v=4"), url("img/natal/banner-fundo.webp?v=1") !important; container-type: size; }
-/* o elefante é o mesmo do site: corpo parado + tromba animada (120 quadros), já no tamanho do banner (gerar-elefante-banner.py), sobre o fundo sem elefante.
-   --k é a escala do "cover" do banner (2160 x 480) em qualquer largura; os números 1182 / 172 / 237 são a posição do desenho no banner. O azevinho da orelha vai por cima. */
+.ivl-visual.ivl-natal .box-image .single-page-img { position: relative; background-image: url("img/natal/banner-enfeites.svg?v=5"), url("img/natal/banner-fundo.webp?v=2") !important; }
+/* Natal: o fundo é outro (sem a abelha, que flutua, e sem o elefante, que mexe a tromba como o do dia a dia) e o azevinho da orelha entra por cima do elefante */
 .ivl-visual.ivl-natal .box-image .single-page-img::before {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  --k: max(calc(100cqw / 2160), calc(100cqh / 480)); --fx: .5;
-  --x0: calc((100cqw - 2160 * var(--k)) * var(--fx)); --y0: calc((100cqh - 480 * var(--k)) * .5);
-  background-repeat: no-repeat;
-  background-image: url("img/natal/banner-azevinho.svg?v=1"), url("img/natal/ele-banner-tromba.webp?v=1"), url("img/natal/ele-banner-corpo.webp?v=1");
+  background-image: url("img/natal/banner-azevinho.svg?v=2"), url("img/ele-banner-tromba.webp?v=1"), url("img/ele-banner-corpo.webp?v=1");
   background-size: cover, calc(var(--k) * 310) auto, calc(var(--k) * 386) auto;
   background-position: calc(var(--fx) * 100%) center, calc(var(--x0) + var(--k) * 1182) calc(var(--y0) + var(--k) * 237), calc(var(--x0) + var(--k) * 1182) calc(var(--y0) + var(--k) * 172);
 }
-@media (max-width: 700px) { .ivl-visual.ivl-natal .box-image .single-page-img::before { --fx: .38; } }
 @media (prefers-reduced-motion: reduce) {
-  .ivl-visual.ivl-natal .box-image .single-page-img::before { background-image: url("img/natal/banner-azevinho.svg?v=1"), url("img/natal/ele-banner-quieta.webp?v=1"), url("img/natal/ele-banner-corpo.webp?v=1"); }
+  .ivl-visual.ivl-natal .box-image .single-page-img::before { background-image: url("img/natal/banner-azevinho.svg?v=2"), url("img/ele-banner-quieta.webp?v=1"), url("img/ele-banner-corpo.webp?v=1"); }
 }
 /* a abelha (com a tiara) é uma camada à parte, do mesmo tamanho do banner e com o mesmo cover, que sobe e desce devagar */
 .ivl-visual.ivl-natal .box-image .single-page-img::after {

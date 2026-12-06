@@ -14,7 +14,7 @@
  */
 if (!defined('ABSPATH')) exit;
 
-define('IVL_VERSAO', '1.0.8');
+define('IVL_VERSAO', '1.0.9');
 /* false = o visual novo só aparece com ?visual=previa no endereço (para conferir antes). */
 define('IVL_PUBLICO', true);
 const IVL_SITE = 'https://inclusivr.com.br/';
@@ -171,6 +171,14 @@ add_action('wp', function () {
             }
             echo '</div></div>'
                 . '<script>(function(){var f=document.getElementById("ivl-faixa");if(f&&document.body)document.body.insertBefore(f,document.body.firstChild);})();</script>';
+        }
+        /* rabo da onça do banner (balança como o do site); só fora do Natal, porque a neve do banner cobriria o rabo */
+        if (!($c && (IVL_CAMPANHA['tema'] ?? '') === 'natal')) {
+            $rabo = '<img src="' . esc_url(WPMU_PLUGIN_URL . '/inclusivr-visual/img/onca-cauda-%d.webp') . '" width="37" height="87" alt="">';
+            $html = '';
+            for ($n = 1; $n <= 6; $n++) $html .= '<i class="oc' . $n . '">' . sprintf($rabo, $n);
+            $html .= str_repeat('</i>', 6);
+            echo '<script>(function(){var b=document.querySelector(".box-image .single-page-img");if(!b||b.querySelector(".ivl-rabo"))return;var s=document.createElement("span");s.className="ivl-rabo";s.setAttribute("aria-hidden","true");s.innerHTML=' . wp_json_encode($html) . ';b.appendChild(s);})();</script>';
         }
         $logo = WPMU_PLUGIN_URL . '/inclusivr-visual/img/';
         $loja = home_url('/');
