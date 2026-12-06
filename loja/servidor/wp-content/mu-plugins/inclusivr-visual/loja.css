@@ -372,10 +372,10 @@ body.ivl-visual { width: auto !important; max-width: none !important; margin: 0 
 
 /* enfeites na arte do banner: gorro na Aia, tiara de rena na abelha, cachecol na onça e neve no elefante. O SVG tem o mesmo tamanho do banner (2160 x 480)
    e entra como segunda camada de fundo (mesmo cover e mesma posição), então fica sempre sobre os personagens. Gerado por loja/ferramentas/gerar-enfeites-banner.py */
-.ivl-visual.ivl-natal .box-image .single-page-img { position: relative; background-image: url("img/natal/banner-enfeites.svg?v=2"), url("img/natal/banner-sem-abelha.webp?v=1") !important; }
+.ivl-visual.ivl-natal .box-image .single-page-img { position: relative; background-image: url("img/natal/banner-enfeites.svg?v=3"), url("img/natal/banner-sem-abelha.webp?v=1") !important; }
 /* a abelha (com a tiara) é uma camada à parte, do mesmo tamanho do banner e com o mesmo cover, que sobe e desce devagar */
 .ivl-visual.ivl-natal .box-image .single-page-img::after {
-  content: ""; display: block !important; position: absolute; inset: 0; pointer-events: none;
+  content: ""; display: block !important; position: absolute; inset: 0; pointer-events: none; opacity: 1 !important; /* o tema deixa esse ::after com 0.7 de opacidade */
   background: url("img/natal/banner-abelha.svg?v=1") center center / cover no-repeat; animation: ivl-abelha 3.6s ease-in-out infinite;
 }
 @keyframes ivl-abelha { 0%, 100% { transform: translateY(0); } 30% { transform: translateY(-7px); } 70% { transform: translateY(5px); } }
@@ -385,7 +385,7 @@ body.ivl-visual { width: auto !important; max-width: none !important; margin: 0 
 }
 @media (prefers-reduced-motion: reduce) { .ivl-visual.ivl-natal .box-image .single-page-img::after { animation: none; } }
 
-/* arte do banner: neve ondulada embaixo (sem pinheirinhos em pé) e enfeites pendurados (só bolinhas, as mesmas do site; gerados por loja/ferramentas/gerar-pendentes-bolas.py) caindo sobre a página */
+/* arte do banner: neve ondulada embaixo (sem pinheirinhos em pé) e enfeites pendurados (arvorezinhas, flocos e estrelas do site; gerados por loja/ferramentas/gerar-pendentes.py) caindo sobre a página */
 .ivl-natal .box-image { position: relative; margin-bottom: 52px; }
 .ivl-natal .box-image::after {
   content: ""; position: absolute; z-index: 2; left: 0; right: 0; bottom: -1px; height: var(--neve); pointer-events: none;

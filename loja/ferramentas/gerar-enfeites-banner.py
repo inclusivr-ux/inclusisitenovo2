@@ -7,7 +7,7 @@ em qualquer largura de tela. Os desenhos vêm de assets/img/natal/ (os mesmos do
 Posições em pixels do banner original (2160 x 480); ajuste os números aqui e rode de novo:
     python3 loja/ferramentas/gerar-enfeites-banner.py
 """
-import re, pathlib, base64
+import re, pathlib, base64, math
 
 RAIZ = pathlib.Path(__file__).resolve().parents[2]
 NATAL = RAIZ / "assets/img/natal"
@@ -82,13 +82,39 @@ neve.append('</g>')
 if NEVE_ELEFANTE:
     partes.append("".join(neve))
 
-# Elefante: guirlanda de Natal (a coroa de azevinho com laço vermelho do site) pendurada na tromba
-partes.append(desenho("coroa", 1294, 300, 70, rot=-8, sufixo="co-"))
+# Elefante: azevinho (folhas e frutinhas do site) preso na orelha, como uma presilha
+partes.append(desenho("azevinho", 1391, 243, 46, rot=-22, sufixo="az-"))
+
+# Flocos de neve no céu azul do banner (só nos pedaços de céu, longe dos personagens): (x, y, tamanho, tipo)
+# tipo "f" = floco com seis braços; "p" = pontinho de neve
+FLOCOS = [(60, 40, 26, "f"), (150, 95, 14, "p"), (240, 26, 20, "f"), (420, 18, 14, "p"), (560, 40, 24, "f"), (690, 16, 16, "f"), (780, 52, 12, "p"),
+          (1040, 24, 22, "f"), (1170, 120, 22, "f"), (1226, 60, 12, "p"), (1290, 150, 22, "f"), (1380, 70, 14, "p"), (1440, 24, 20, "f"),
+          (1640, 36, 26, "f"), (1800, 28, 14, "p"), (1850, 40, 20, "f"), (1980, 20, 14, "p"), (2070, 84, 28, "f"), (2110, 210, 16, "f"),
+          (2060, 290, 12, "p"), (1920, 140, 12, "p")]
+
+def floco(x, y, t, tipo):
+    if tipo == "p":
+        return f'<circle cx="{x}" cy="{y}" r="{t / 4:.1f}" fill="#fff" fill-opacity=".92"/>'
+    r = t / 2
+    bracos = []
+    for k in range(3):
+        a = math.radians(k * 60 + 90)
+        dx, dy = math.cos(a) * r, math.sin(a) * r
+        bracos.append(f"M{x - dx:.1f} {y - dy:.1f}L{x + dx:.1f} {y + dy:.1f}")
+        for sinal in (1, -1):                                   # dois raminhos em cada ponta
+            px, py = x + dx * sinal * .62, y + dy * sinal * .62
+            for lado in (-1, 1):
+                b = a + lado * math.radians(55)
+                bracos.append(f"M{px:.1f} {py:.1f}L{px + math.cos(b) * r * .32 * sinal:.1f} {py + math.sin(b) * r * .32 * sinal:.1f}")
+    return f'<path d="{"".join(bracos)}" stroke="#fff" stroke-opacity=".95" stroke-width="{max(1.4, t / 11):.1f}" stroke-linecap="round" fill="none"/>'
+
+partes.append('<g id="flocos" filter="url(#sombra-floco)">' + "".join(floco(f[0], f[1], f[2] * 1.25 if f[3] == 'f' else f[2], f[3]) for f in FLOCOS) + '</g>')
 
 svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2160 480" width="2160" height="480">'
        '<defs>'
        '<filter id="sombra" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity=".35"/></filter>'
        '<filter id="sombra-neve" x="-10%" y="-20%" width="120%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#2a4d6b" flood-opacity=".4"/></filter>'
+       '<filter id="sombra-floco" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="0" stdDeviation="1.2" flood-color="#5aa9d6" flood-opacity=".55"/></filter>'
        '</defs>' + "".join(partes) + '</svg>\n')
 SAIDA.write_text(svg, encoding="utf-8")
 print("gerado:", SAIDA.relative_to(RAIZ), len(svg), "bytes")
