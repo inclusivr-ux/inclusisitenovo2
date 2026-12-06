@@ -15,7 +15,7 @@ Campanha de novembro de 2026, do briefing da Matraca (21/10/2026). Site e loja f
 - `site/traducao-en-campanha.txt`: as linhas em inglês dessa campanha (`assets/js/traducao-en.js`).
 - `loja/inclusivr-visual.php.txt` e `loja/inclusivr-cupom-carrinho.php.txt`: os dois plugins da loja com a campanha (gravados como `.txt` para nunca serem executados). A campanha da loja está no bloco `IVL_CAMPANHA` do primeiro (nome, cupom, produto, datas, texto do artista e do brinde).
 - A imagem do marca-páginas continua em `assets/img/campanha/` (ela também vale para o Natal).
-- Tudo o mais (HTML de todas as páginas, CSS, imagens, a prévia da loja) está na marcação **`black-november-2026`**: `git checkout black-november-2026`.
+- Tudo o mais (HTML de todas as páginas, CSS, imagens, a prévia da loja) está no commit **`75c326b`**, o último com a Black November: `git checkout 75c326b` ou `https://github.com/inclusivr-ux/inclusisitenovo2/tree/75c326b`.
 
 ## Como reusar no ano que vem
 **Site** (`assets/js/config.js`):
