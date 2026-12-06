@@ -41,7 +41,7 @@ window.INCLUSIVR_CONFIG = {
 
   /* Parâmetros UTM: a loja (WooCommerce) registra de onde veio cada pedido.
      Cada botão já manda o seu nome em utm_content (ex.: "hero", "cabecalho"). */
-  utm: { source: 'site', medium: 'botao', campaign: 'relancamento-2026' },
+  utm: { source: 'site', medium: 'botao', campaign: 'natal-2026' },
 
   /* ---------------------------------------------------------------------------
      CAMPANHA: BLACK NOVEMBER 2026 (briefing da Matraca, 21/10/2026)
@@ -56,22 +56,22 @@ window.INCLUSIVR_CONFIG = {
      --------------------------------------------------------------------------- */
   campanha: {
     ativa: true,
-    id: 'black-november-2026',
-    nome: 'Black November',
-    inicio: '2026-11-01T00:00:00-03:00',
-    fim: '2026-11-30T23:59:59-03:00',
+    id: 'natal-2026',
+    nome: 'Natal',
+    inicio: '2026-12-05T00:00:00-03:00',
+    fim: '2026-12-24T23:59:59-03:00',
     cupom: 'IGOR',
     /* Durante a campanha, o preço mostrado no site muda para este: */
     preco: { de: 'R$ 149,90', por: 'R$ 99,90' },
     /* O cupom aparece em destaque ao lado do preço ("com o cupom IGOR"); a nota completa a informação. */
     notaPreco: 'Um cupom por pedido. O valor final aparece na loja.',
-    chamada: 'Black November: com o cupom {cupom}, o livro sai de R$ 149,90 por R$ 99,90 até 30 de novembro.',
+    chamada: 'Natal em Signária: com o cupom {cupom}, o livro sai de R$ 149,90 por R$ 99,90 até 24 de dezembro.',
     cupomHistoria: '{cupom} é o cupom do artista: quem compra com ele apoia o Igor Bucioli, o artista surdo que desenhou o livro.',
     /* Caixa da campanha no botão "Livro SinalizaAção" do topo do início:
        'abaixo' = logo abaixo do botão (pedido de 28/10); 'acima' = no canto de cima do botão. */
     seloTopoInicio: 'abaixo',
     /* Presente da campanha (aparece com a imagem do marca-páginas). Deixe '' para esconder. */
-    brinde: 'De presente: um marca-páginas exclusivo de Signária, assinado pelo Igor e pelo Luciano.'
+    brinde: ''
   },
 
   /* Natal: quando as datas de corte da entrega forem definidas, escreva a frase aqui.
@@ -207,11 +207,11 @@ window.INCLUSIVR_CONFIG = {
       instrucoes: 'Tire um print desta tela e envie para a equipe da InclusiVR. Válido 1 vez por CPF.',
       mensagemWhatsapp: 'Olá, InclusiVR! Encontrei os 5 animais no site e quero meu cupom de 10%. Vou mandar o print.',
       /* Durante a campanha, o mini-jogo leva ao cupom da campanha (briefing da Matraca).
-         Para manter os 10% também em novembro, troque o bloco abaixo por: campanha: null */
+         Para manter os 10% também no Natal, troque o bloco abaixo por: campanha: null */
       campanha: {
-        chamada: 'Encontre os cinco animais: em novembro, o prêmio é o cupom *{cupom}*, com o livro por R$ 99,90.',
+        chamada: 'Encontre os cinco animais: no Natal, o prêmio é o cupom *{cupom}*, com o livro por R$ 99,90.',
         desconto: 'Cupom {cupom}',
-        texto: 'Seu Zé agradece a ajuda! Em novembro, o presente dele é o cupom {cupom}: com ele, o livro SinalizaAção sai por R$ 99,90 até 30 de novembro.',
+        texto: 'Seu Zé agradece a ajuda! No Natal, o presente dele é o cupom {cupom}: com ele, o livro SinalizaAção sai por R$ 99,90 até 24 de dezembro.',
         instrucoes: 'É só usar o cupom {cupom} na loja. Um cupom por pedido.'
       }
     },

@@ -348,7 +348,8 @@
         ab.className = 'abelha';
         ab.setAttribute('aria-hidden', 'true');
         ab.innerHTML = '<img class="abelha__asas" alt="" src="' + raiz + 'assets/img/personagens/abelha-asas.webp">' +
-          '<img class="abelha__corpo" alt="" src="' + raiz + 'assets/img/personagens/abelha-corpo.webp">';
+          '<img class="abelha__corpo" alt="" src="' + raiz + 'assets/img/personagens/abelha-corpo.webp">' +
+          '<img class="gorro gorro--abelha" alt="" src="' + raiz + 'assets/img/natal/gorro-papai-noel.svg">';
         faixa.appendChild(ab); voandoP = ab;
         var tam = ab.offsetWidth || 50;
         var pts = curva(CAMINHO, 10).map(function (p) { return [p[0] * w - tam / 2, p[1] * h - tam / 2]; });
@@ -418,7 +419,8 @@
       abelha.className = 'abelha';
       abelha.setAttribute('aria-hidden', 'true');
       abelha.innerHTML = '<img class="abelha__asas" alt="" src="' + raiz + 'assets/img/personagens/abelha-asas.webp">' +
-        '<img class="abelha__corpo" alt="" src="' + raiz + 'assets/img/personagens/abelha-corpo.webp">';
+        '<img class="abelha__corpo" alt="" src="' + raiz + 'assets/img/personagens/abelha-corpo.webp">' +
+          '<img class="gorro gorro--abelha" alt="" src="' + raiz + 'assets/img/natal/gorro-papai-noel.svg">';
       faixa.appendChild(abelha);
       voando = abelha;
       var tam = abelha.offsetWidth || 50;

@@ -1,0 +1,262 @@
+/* ===========================================================================
+   Natal em Signária 2026 — camada de enfeites sobre o site
+   Liga sozinha quando a campanha "natal-2026" do config.js está no período
+   (natal.js põe a classe "natal" no <html>). Fora do período, nada disto aparece.
+   Enfeites parados, menos as luzinhas, que piscam devagar (sem "reduzir movimento").
+   =========================================================================== */
+
+/* sem a classe "natal", os enfeites nem ocupam espaço */
+.gorro, .natal-luzes, .natal-flocos, .natal-neve, .hero__natal { display: none; }
+.gorro-caixa { display: block; position: relative; }
+
+/* ---------- gorros de Papai Noel (SVG único, posicionado por personagem) ---------- */
+.natal .gorro { display: block; position: absolute; height: auto; max-width: none; pointer-events: none; z-index: 3; }
+/* Aia: a caixa de máscara ganha espaço em cima para o gorro não ser cortado */
+.natal .holo__aia { padding-top: 4.4%; }
+/* Seu Zé já tem chapéu: ele ganha um ramo de azevinho na fita do chapéu de palha */
+.natal .gorro--ze { left: 24%; top: 7%; width: 25%; transform: rotate(-9deg); transform-origin: 50% 50%; }
+/* Aia: gorro de Papai Noel com contorno, pompom e pelo branco */
+.natal .gorro--aia { left: 43%; top: -2%; width: 37%; transform: rotate(-7deg); transform-origin: 50% 85%; }
+.natal .gorro--onca { left: 30%; top: 17%; width: 48%; transform: rotate(-5deg); transform-origin: 50% 30%; z-index: 3; }
+.natal .abelha .gorro--abelha { inset: auto; left: 21%; top: 13%; width: 52%; height: auto; transform: rotate(-10deg); transform-origin: 50% 85%; z-index: 3; }
+
+/* ---------- topo do início: luzes, flocos e neve ---------- */
+.natal main > section:first-of-type { position: relative; }
+.natal .hero { padding-block-start: clamp(4rem, 2.6rem + 4.5vw, 6.5rem); }
+/* luzinhas: fio fino com bolinhas listradas (verde, amarela, vermelha); cada cor pisca devagar em um tempo */
+.natal .natal-luzes {
+  display: block; position: absolute; z-index: 1; left: 0; right: 0; top: 0; height: 66px; pointer-events: none;
+  background: url("../img/natal/luzes-fio.svg") repeat-x 0 0 / 480px 66px;
+}
+.natal .natal-luzes i { position: absolute; inset: 0; background-repeat: repeat-x; background-size: 480px 66px; animation: natal-pisca 2.6s ease-in-out infinite; }
+.natal .natal-luzes .la { background-image: url("../img/natal/luzes-a.svg"); }
+.natal .natal-luzes .lb { background-image: url("../img/natal/luzes-b.svg"); animation-delay: -.9s; }
+.natal .natal-luzes .lc { background-image: url("../img/natal/luzes-c.svg"); animation-delay: -1.7s; }
+@keyframes natal-pisca { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .natal .natal-luzes i { animation: none; } }
+.sem-movimento .natal .natal-luzes i, .natal.sem-movimento .natal-luzes i { animation: none; }
+.natal .natal-flocos {
+  display: block; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .5;
+  background-image:
+    radial-gradient(circle, #fff 1.6px, transparent 2.2px),
+    radial-gradient(circle, #fff 2.6px, transparent 3.3px),
+    radial-gradient(circle, #fff 1px, transparent 1.6px);
+  background-size: 130px 150px, 230px 190px, 90px 110px;
+  background-position: 10px 20px, 70px 90px, 40px 60px;
+  -webkit-mask-image: linear-gradient(#000, transparent 85%); mask-image: linear-gradient(#000, transparent 85%);
+}
+.natal .natal-neve {
+  display: block; position: absolute; z-index: 1; left: 0; right: 0; bottom: -1px; height: clamp(20px, 3.4vw, 42px); pointer-events: none;
+  background: url("../img/natal/neve-borda.svg") repeat-x 0 100% / 400px 100%;
+}
+
+/* etiqueta "Natal em Signária" acima do título */
+.natal .hero__natal {
+  display: inline-flex; align-items: center; gap: .5rem; width: fit-content; margin: 0 0 var(--e-3); padding: .4rem .8rem .35rem; border-radius: 4px;
+  background: linear-gradient(180deg, #e8f8ff 0%, #a9e2ff 100%); color: #0b2a6b; box-shadow: 0 0 0 2px #fff, 0 0 12px 2px rgba(120, 214, 255, .75), inset 0 1px 0 #fff;
+  font-family: var(--fonte-rotulo); font-weight: 800; font-size: .8125rem; line-height: 1; letter-spacing: .08em; text-transform: uppercase;
+}
+.natal .hero__natal .icone { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 959px) { .natal .hero__natal { order: 0; } }
+
+/* ---------- selo e caixa de preço: vermelho de Natal no lugar do preto da Black November ---------- */
+.natal .selo-campanha {
+  background: linear-gradient(180deg, #e8303a 0%, #b3121b 100%); color: var(--lima);
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px #b3121b, 0 8px 16px rgba(0, 0, 0, .42);
+}
+.natal .selo-campanha::after { content: ""; position: absolute; inset: 3px; border: 1px dashed rgba(255, 255, 255, .6); border-radius: 2px; pointer-events: none; }
+.natal .selo-campanha::before {
+  content: ""; position: absolute; left: -16px; bottom: -13px; width: 34px; height: 23px; pointer-events: none; z-index: 1; transform: rotate(12deg);
+  background: url("../img/natal/azevinho.svg") center / 100% 100% no-repeat; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .4));
+}
+.natal .selo-campanha__nome { color: var(--lima); text-shadow: 0 1px 0 rgba(0, 0, 0, .25); }
+.natal .selo-campanha__oferta { color: #fff; text-shadow: 0 1px 0 rgba(0, 0, 0, .3); }
+.natal .selo-campanha [data-campanha-cupom] { color: var(--lima); }
+.natal .selo-campanha--texto { box-shadow: 0 0 0 1.5px #fff; }
+.natal .selo-campanha--texto::before, .natal .selo-campanha--texto::after { display: none; }
+.natal.campanha-ativa .preco--oferta { background: #17692a; }
+.natal .preco__selo { color: #fff; }
+.natal.campanha-ativa .preco--oferta .preco__de { text-decoration-color: #fff; }
+.natal.campanha-ativa .preco--oferta .preco__natal { color: var(--lima); }
+
+/* ---------- outros desenhos recortados (iguana do app): o gorro vai num pseudo-elemento ---------- */
+.natal .qr-iguana::after, .natal .vem__iguana::after {
+  content: ""; position: absolute; z-index: 3; aspect-ratio: 220 / 140; pointer-events: none;
+  background: url("../img/natal/gorro-papai-noel.svg") center / 100% 100% no-repeat;
+}
+/* a iguana é espelhada no site: a cabeça fica à esquerda */
+.natal .qr-iguana::after, .natal .vem__iguana::after { left: 3%; top: -8%; width: 24%; transform: rotate(-14deg); transform-origin: 50% 85%; }
+
+/* páginas internas: um respiro embaixo da guirlanda, sem mexer no espaçamento original de cada topo */
+.natal main > section:first-of-type:not(.hero) { border-top: 22px solid transparent; }
+
+/* ---------- banner da promoção (e caixa de preço): verde, com borda de bengala doce e laço verde no meio, em cima ---------- */
+.natal .campanha-livro, .natal.campanha-ativa .preco--oferta {
+  position: relative; background: #17692a; color: #fff; box-shadow: 0 14px 28px rgba(16, 4, 72, .28);
+}
+.natal .campanha-livro::before, .natal.campanha-ativa .preco--oferta::before {
+  content: ""; position: absolute; inset: -9px; padding: 9px; border-radius: calc(var(--raio-cartao) + 9px); pointer-events: none;
+  background: repeating-linear-gradient(45deg, #d22027 0 9px, #fff 9px 18px);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.natal.campanha-ativa .preco--oferta::before { inset: -5px; padding: 5px; border-radius: 13px; background: repeating-linear-gradient(45deg, #d22027 0 5px, #fff 5px 10px); }
+.natal .campanha-livro::after, .natal.campanha-ativa .preco--oferta::after {
+  content: ""; position: absolute; left: 50%; top: -40px; width: 100px; height: 76px; transform: translateX(-50%); pointer-events: none; z-index: 2;
+  background: url("../img/natal/laco-verde.svg") center / 100% 100% no-repeat;
+}
+.natal.campanha-ativa .preco--oferta::after { width: 82px; height: 62px; top: -34px; background-image: url("../img/natal/laco-vermelho.svg"); }
+.natal.campanha-ativa .preco--oferta { margin-top: 34px; }
+.natal .campanha-livro strong, .natal .campanha-livro__cupom .icone { color: #fff; }
+.natal .campanha-livro__artista { color: #e6f4e4; }
+.natal.campanha-ativa .preco--oferta .preco__nota { color: #e6f4e4; }
+.natal.campanha-ativa .preco--oferta .preco__natal, .natal .preco--oferta .cupom { color: #fff; }
+.natal .campanha-secao { padding-block-start: calc(var(--e-6, 2rem) + 14px); }
+
+/* selos "Natal" dos botões: mostram a oferta (R$ 99,90 com cupom IGOR) embaixo do botão, como na Black November */
+.natal .botao--selo-curto .selo-campanha__oferta { display: inline; }
+.natal .botao--selo-curto .selo-campanha { top: calc(100% - 12px); right: -8px; font-size: .74rem; padding: .48em .78em .44em; white-space: nowrap; }
+.natal .botao--selo-curto .selo-campanha__oferta { font-size: .84rem; }
+.natal .botao--selo-curto .selo-campanha__oferta [data-campanha-preco] { font-size: .95rem; }
+.natal.campanha-ativa .botao--selo-curto { margin-bottom: 34px; }
+.natal.campanha-ativa .acoes:has(> .botao--selo-curto) { align-items: flex-start; padding-top: 0; }
+
+/* ---------- placa "Promo de Natal!" (botão Comprar do cabeçalho e do menu) ----------
+   Selo vermelho de sempre (azevinho e pontilhado), menor, com uma luz suave só ao redor das bordas. Parada, sem piscar. */
+.natal .botao--sm .selo-campanha {
+  top: -10px; right: -12px; padding: .62em .95em .56em; font-size: .66rem; letter-spacing: .06em; transform: rotate(4deg);
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px #b3121b, 0 0 10px 4px rgba(255, 226, 122, .5), 0 6px 12px rgba(0, 0, 0, .4);
+}
+
+/* ---------- enfeites dos outros blocos (parados, escondidos do leitor de tela) ---------- */
+.natal-pend, .natal-pinheiros, .natal-azevinho, .natal-presentes, .natal-boneco, .natal-bandeirolas, .natal-meias, .rodape__natal { display: none; }
+/* estrela dourada no lugar do losango do sobretítulo */
+.natal .sobretitulo::before { width: 1.05em; height: 1.05em; transform: none; background: url("../img/natal/estrela.svg") center / contain no-repeat; filter: drop-shadow(0 0 3px rgba(247, 195, 49, .7)); }
+/* enfeites pendurados por fios (bolinhas; estrelinhas, pinheirinhos e floquinhos): cada fio nasce onde o branco começa.
+   --h = altura da neve do bloco inicial (a borda ondulada); --g = altura da borda de neve naquele ponto, no desenho de 400x40. Em borda reta, --h vale 0. */
+.natal-pend { display: none; }
+.natal .natal-pend { display: block; position: absolute; z-index: 1; left: 0; right: 0; top: 0; height: 0; pointer-events: none; clip-path: inset(-400px 0 -400px 0); overflow-x: clip; --h: 0px; }
+.natal .natal-pend--onda { --h: clamp(20px, 3.4vw, 42px); }
+.natal .natal-pend__i { position: absolute; left: calc(var(--x) - 17.5px); top: calc(-1px - var(--h) + var(--h) * var(--g, 0) / 40); width: 35px; height: 67px; background: no-repeat center top / 100% 100%; }
+.natal .natal-pend--onda .natal-pend__i { top: calc(-2px - var(--h) + var(--h) * var(--g, 0) / 40); }
+.natal .natal-pend__i--b1 { background-image: url("../img/natal/pend-bola-1.svg"); }
+.natal .natal-pend__i--b2 { background-image: url("../img/natal/pend-bola-2.svg"); }
+.natal .natal-pend__i--b3 { background-image: url("../img/natal/pend-bola-3.svg"); }
+.natal .natal-pend__i--b4 { background-image: url("../img/natal/pend-bola-4.svg"); }
+.natal .natal-pend__i--estrela { background-image: url("../img/natal/pend-estrela.svg"); }
+.natal .natal-pend__i--pa { background-image: url("../img/natal/pend-pinheiro-a.svg"); }
+.natal .natal-pend__i--pb { background-image: url("../img/natal/pend-pinheiro-b.svg"); }
+.natal .natal-pend__i--floco { background-image: url("../img/natal/pend-floco.svg"); }
+@media (max-width: 759px) { .natal .natal-pend__i { left: calc(var(--x) - 14px); width: 28px; height: 54px; } }
+/* neve caindo (bem leve) sobre a cena da cidade e folhas de azevinho na cartela */
+.natal .cena-signaria__cidade::after {
+  content: ""; position: absolute; inset: 0; border-radius: var(--raio-cartao); pointer-events: none; opacity: .7;
+  background-image: radial-gradient(circle, #fff 1.6px, transparent 2.3px), radial-gradient(circle, #fff 2.4px, transparent 3.2px), radial-gradient(circle, #fff 1px, transparent 1.7px);
+  background-size: 110px 130px, 190px 170px, 70px 90px; background-position: 14px 18px, 80px 70px, 40px 50px;
+}
+.natal .natal-azevinho {
+  position: absolute; right: -16px; top: -18px; width: 58px; height: 39px; pointer-events: none; z-index: 2; transform: rotate(8deg) scaleX(-1);
+  background: url("../img/natal/azevinho.svg") center / 100% 100% no-repeat; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .4));
+}
+/* neve no alto dos cartões do futuro, do carrossel e das novidades */
+.natal .futuro__item::before, .natal .carrossel picture::before {
+  content: ""; position: absolute; z-index: 2; left: 0; right: 0; top: 0; height: 14px; pointer-events: none; background: url("../img/natal/neve-topo.svg") repeat-x 0 0 / 120px 14px;
+}
+.natal .carrossel picture { position: relative; }
+/* laço de presente nos cartões de público */
+.natal .publico::after {
+  content: ""; position: absolute; right: 14px; top: -18px; width: 54px; height: 41px; pointer-events: none; transform: rotate(6deg);
+  background: url("../img/natal/laco-vermelho.svg") center / 100% 100% no-repeat; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .3));
+}
+/* coroa de Natal no cartão da newsletter */
+.natal .newsletter::after {
+  content: ""; position: absolute; right: clamp(8px, 2vw, 28px); top: -34px; width: 72px; height: 74px; pointer-events: none; transform: rotate(8deg);
+  background: url("../img/natal/coroa.svg") center / 100% 100% no-repeat; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .3));
+}
+/* rodapé: cenário de neve no fim do bloco (o conteúdo sobe) e recado de boas festas */
+.natal .caca { position: relative; padding-bottom: 84px; }
+.natal .natal-pinheiros {
+  display: block; position: absolute; z-index: 0; left: 50%; width: 100vw; transform: translateX(-50%); bottom: -1px; height: 60px; pointer-events: none;
+  background: url("../img/natal/boneco.svg") no-repeat 86% 100% / 48px 60px, url("../img/natal/presentes.svg") no-repeat 9% 100% / 62px 49px, url("../img/natal/neve-borda.svg") repeat-x 0 100% / 400px 20px, url("../img/natal/pinheiros.svg") repeat-x 0 0 / 420px 60px;
+}
+.natal .rodape__natal { display: block; margin: var(--e-3) 0 0; max-width: 18rem; font-family: var(--fonte-rotulo); font-weight: 800; font-size: .9375rem; line-height: 1.3; color: var(--lima); }
+@media (max-width: 759px) { .natal .rodape__marca { flex-wrap: wrap; } .natal .rodape__natal { flex: 0 0 100%; margin-top: 0; } }
+
+/* ---------- mais enfeites, um por bloco (rodada 6): parados, sem cobrir texto ---------- */
+.natal .livro-inicio-secao, .natal .futuro, .natal .publicos, .natal .novidades, .natal .somos, .natal .fale { position: relative; }
+.natal .natal-presentes, .natal .natal-boneco, .natal .natal-bandeirolas, .natal .natal-meias { display: block; position: absolute; pointer-events: none; background-repeat: no-repeat; }
+/* livro: pilha de presentes no canto de baixo */
+.natal .natal-presentes { z-index: 0; right: clamp(8px, 3vw, 56px); bottom: 14px; width: 112px; height: 88px; background-image: url("../img/natal/presentes.svg"); background-size: 100% 100%; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .25)); }
+/* cena de Signária: boneco de neve de pé na parte azul, encostado no fim do bloco */
+.natal .cena-signaria { position: relative; }
+.natal .natal-boneco { z-index: 2; right: clamp(14px, 4vw, 60px); bottom: 0; width: 84px; height: 105px; background-image: url("../img/natal/boneco.svg"); background-size: 100% 100%; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .35)); }
+/* quem somos: bandeirolas coloridas no alto da seção */
+.natal .natal-bandeirolas { z-index: 1; left: 0; right: 0; top: 0; height: 40px; background-image: url("../img/natal/bandeirolas.svg"); background-repeat: repeat-x; background-size: 140px 40px; }
+/* contato: meias penduradas numa cordinha própria, um pouco abaixo do topo (não encosta mais na linha do desenho do fundo) */
+.natal .natal-meias { z-index: 1; left: 50%; width: 25%; top: 26px; height: 70px;
+  background-image: url("../img/natal/meia.svg"), url("../img/natal/meia.svg"), url("../img/natal/meia.svg"), radial-gradient(circle, #9b97ad 3px, transparent 3.6px), radial-gradient(circle, #9b97ad 3px, transparent 3.6px), linear-gradient(#9b97ad, #9b97ad);
+  background-size: 40px 62px, 34px 53px, 40px 62px, 8px 8px, 8px 8px, 100% 1.5px;
+  background-position: 9% 2px, 50% 2px, 91% 2px, 0 0, 100% 0, 0 3px; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .3)); }
+@media (max-width: 759px) { .natal .natal-meias { left: 38%; width: 56%; } .natal .natal-presentes { width: 88px; height: 69px; } }
+/* ---------- rodada 14: gorro na logo e boneco de neve ---------- */
+/* gorrinho de Papai Noel na letra R da logo do menu */
+.natal .topo__marca { position: relative; }
+.natal .topo__marca::after { content: ""; position: absolute; left: 88.5%; top: 11%; width: 13.5%; aspect-ratio: 220 / 140; transform: rotate(9deg); pointer-events: none; background: url("../img/natal/gorro-papai-noel.svg") center / 100% 100% no-repeat; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .4)); }
+/* boneco de neve de pé no canto esquerdo do chão do bloco "baixar as cartas (PDF)" */
+.natal .natal-boneco--chao { width: 92px; height: 115px; right: auto; left: clamp(20px, 5vw, 84px); }
+@media (max-width: 759px) { .natal .natal-boneco--chao { width: 66px; height: 82px; left: 12px; } }
+@media print { .natal [class*="natal-"] { display: none !important; } }
+@media (max-width: 759px) { .natal .natal-bandeirolas { height: 34px; background-size: 120px 34px; } }
+
+/* ---------- rodada 8: urso de Natal e mais presentes ---------- */
+.natal .urso-natal { position: absolute; right: clamp(24px, 7vw, 140px); bottom: 0; display: block; width: clamp(130px, 14vw, 210px); pointer-events: none; }
+.natal .urso-natal .historia__urso { position: static; display: block; width: 100%; height: auto; }
+@media (max-width: 1000px) { .natal .urso-natal { position: relative; width: 150px; margin: calc(var(--e-6) + 22px) auto calc(var(--secao-y) * -1); } }
+.natal .urso-natal i { position: absolute; display: block; pointer-events: none; background-repeat: no-repeat; background-size: 100% 100%; }
+.natal .urso-natal__chifres { left: 31%; top: -16%; width: 46%; aspect-ratio: 240 / 156; transform: rotate(-4deg); transform-origin: 50% 90%; background-image: url("../img/natal/chifres.svg"); z-index: 2; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .35)); }
+.natal .urso-natal__laco { left: 21%; top: 62%; width: 31%; aspect-ratio: 82 / 62; transform: rotate(-8deg); background-image: url("../img/natal/laco-vermelho.svg"); z-index: 2; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .4)); }
+.natal .urso-natal__presentes { left: -62%; bottom: -3%; width: 60%; aspect-ratio: 122 / 96; background-image: url("../img/natal/presentes.svg"); z-index: 2; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .35)); }
+@media print { .urso-natal i { display: none !important; } }
+/* mais presentes: laços de presente nos cartões (vermelho nos quadros e na compra, verde nos modos de jogar) e coroa no cartão da newsletter de Contato */
+.natal .principio, .natal .modo, .natal .app-comprar, .natal .contato__news-grade > .cartao { position: relative; }
+.natal .principio::after, .natal .app-comprar::after, .natal .historinha__quadro::after, .natal .modo::after {
+  content: ""; position: absolute; right: 14px; top: -17px; width: 52px; height: 39px; pointer-events: none; z-index: 2; transform: rotate(6deg);
+  background: url("../img/natal/laco-vermelho.svg") center / 100% 100% no-repeat; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .3));
+}
+.natal .modo::after { background-image: url("../img/natal/laco-verde.svg"); }
+.natal .contato__news-grade > .cartao::after { content: ""; position: absolute; right: clamp(8px, 2vw, 28px); top: -34px; width: 72px; height: 74px; pointer-events: none; transform: rotate(8deg); background: url("../img/natal/coroa.svg") center / 100% 100% no-repeat; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .3)); }
+@media (max-width: 759px) { .natal .natal-boneco { width: 46px; height: 58px; right: 4px; } }
+
+/* ---------- bloco inicial da página inicial: festões de luzinhas penduradas no alto (sugestão da rodada 14) ---------- */
+.natal .hero__grade { position: relative; z-index: 2; }
+.natal .natal-luzes--festao { height: 90px; background: url("../img/natal/luzes-festao-fio.svg") repeat-x 50% 0 / clamp(300px, 31vw, 440px) auto; }
+.natal .natal-luzes--festao i { background-position: 50% 0; background-size: clamp(300px, 31vw, 440px) auto; }
+.natal .natal-luzes--festao .la { background-image: url("../img/natal/luzes-festao-a.svg"); }
+.natal .natal-luzes--festao .lb { background-image: url("../img/natal/luzes-festao-b.svg"); }
+.natal .natal-luzes--festao .lc { background-image: url("../img/natal/luzes-festao-c.svg"); }
+
+/* fotos do time: anel de doce vermelho e branco */
+.natal .equipe .pessoa > picture { display: block; line-height: 0; padding: 8px; border-radius: 50%; background: url("../img/natal/anel-doce.svg") center / 100% 100% no-repeat; filter: drop-shadow(0 4px 6px rgba(16, 4, 72, .3)); }
+.natal .equipe .pessoa__foto { display: block; box-shadow: 0 0 0 2px #fff; }
+
+/* laço vermelho no bloco da promoção da página SinalizaAção */
+.natal .campanha-secao .campanha-livro::after { background-image: url("../img/natal/laco-vermelho.svg"); }
+
+/* ---------- rodada 12: variedade nos blocos das páginas internas ---------- */
+.natal-flocos-fundo, .natal-pinheirinhos { display: none; }
+/* flocos de neve grandes e parados, bem suaves, no fundo da metade direita */
+.natal .natal-flocos-fundo { display: block; position: absolute; z-index: 0; right: 0; top: 0; width: 46%; height: 170px; pointer-events: none; background: url("../img/natal/flocos-escuro.svg") repeat-x 0 0 / 640px 170px; }
+.natal .natal-flocos-fundo--claro { background-image: url("../img/natal/flocos-claro.svg"); }
+/* pinheirinhos nevados no chão do bloco (só em fundo escuro) */
+.natal .natal-pinheirinhos { display: block; position: absolute; z-index: 0; left: 0; right: 0; bottom: 0; height: 48px; pointer-events: none; background: url("../img/natal/neve-borda.svg") repeat-x 0 100% / 400px 16px, url("../img/natal/pinheiros.svg") repeat-x 0 100% / 336px 48px; }
+@media (max-width: 759px) { .natal .natal-flocos-fundo { width: 55%; height: 110px; background-size: 420px 110px; opacity: .6; } .natal .natal-pinheirinhos { height: 38px; background-size: 340px 12px, 266px 38px; } }
+
+/* flocos de neve pelo fundo escuro inteiro (Próximos lançamentos e Produtos) */
+.natal .natal-flocos-fundo--cheio { left: 0; right: 0; width: auto; top: 0; bottom: 0; height: auto; background-size: 900px 239px; background-repeat: repeat; opacity: .6; }
+.natal .futuro > .container, .natal #produtos > .container { position: relative; z-index: 1; }
+@media (max-width: 759px) { .natal .natal-flocos-fundo--cheio { width: auto; height: auto; background-size: 620px 165px; opacity: .45; } }
+/* gorro da logo do menu: brilha junto com a logo (mesmo brilho do passar do mouse e do foco) */
+.natal .topo__marca::after { transition: filter .4s var(--curva); }
+.natal .topo__marca:hover::after, .natal .topo__marca:focus-visible::after { filter: drop-shadow(0 0 3px rgba(255, 255, 255, .85)) drop-shadow(0 0 10px rgba(49, 245, 255, .95)) drop-shadow(0 0 24px rgba(49, 245, 255, .7)); }
+/* a página não anda para o lado no celular: os enfeites que passam da largura da tela são cortados (sem criar rolagem horizontal) */
+html.natal, .natal body { overflow-x: clip; }

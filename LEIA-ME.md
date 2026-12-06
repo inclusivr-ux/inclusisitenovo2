@@ -2,6 +2,8 @@
 
 Código do site principal. O que está no `public_html` do servidor (HostGator) é igual a este repositório, com as exceções listadas abaixo. O repositório também serve de prévia no GitHub Pages (https://inclusivr-ux.github.io/inclusisitenovo2/).
 
+A camada de Natal (`assets/css/natal.css`, `assets/js/natal.js` e `assets/img/natal/`) está no site e liga sozinha nas datas de `campanha` em `assets/js/config.js`; fora delas o site fica normal. Para vê-la antes, abra qualquer página com `?campanha=previa`. Detalhes em `NATAL.md`.
+
 A pasta `loja/` é outra coisa: o front-end da loja (loja.inclusivr.com.br) e a prévia dela. Ela **não** vai para o `public_html`. Ver `loja/LEIA-ME.md`.
 
 ## Como publicar sem estragar nada
