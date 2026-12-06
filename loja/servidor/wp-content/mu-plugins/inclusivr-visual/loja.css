@@ -302,39 +302,70 @@ body.ivl-visual { width: auto !important; max-width: none !important; margin: 0 
 
 /* ===========================================================================
    Tema de Natal da loja (campanha "Natal em Signária", de 05/12 a 31/12/2026)
-   Mesma estética do site (assets/css/natal.css): selo vermelho, quadro verde com borda de bengala doce e laço,
-   luzinhas e neve. Só vale com a classe .ivl-natal no <body>, que o plugin põe enquanto a campanha tem
-   tema 'natal' (IVL_CAMPANHA['tema']). Tudo parado (nada pisca nem se mexe). Desenhos em img/natal/.
+   Mesma estética do site (assets/css/natal.css): faixa vermelha no estilo do quadrinho "Natal R$ 99,90",
+   selo azul-gelo "Natal em Signária", quadro verde com borda de bengala doce e laço, neve ondulada com
+   pinheirinhos e enfeites pendurados, gorrinho na logo. Só vale com a classe .ivl-natal no <body>, que o plugin
+   põe enquanto a campanha tem tema 'natal' (IVL_CAMPANHA['tema']). Tudo parado (nada pisca). Desenhos em img/natal/.
    =========================================================================== */
-.ivl-visual.ivl-natal { --natal-verde: #17692a; --natal-vermelho: #d22027; --natal-vermelho-escuro: #b3121b; }
+.ivl-visual.ivl-natal { --natal-verde: #17692a; --natal-vermelho: #d22027; --natal-vermelho-escuro: #b3121b; --neve: clamp(20px, 3.4vw, 42px); }
 
-/* selo vermelho (como o selo "Natal" dos botões do site): faixa, caixa do livro e lembrete do carrinho */
-.ivl-natal .ivl-faixa__selo, .ivl-natal .ivl-lembrete__selo, .ivl-natal .ivl-oferta .ivl-oferta__selo {
-  position: relative; display: inline-block; padding: 5px 12px 4px; border-radius: 3px; color: #fff; text-shadow: 0 1px 0 rgba(0, 0, 0, .3);
-  background: linear-gradient(180deg, #e8303a 0%, var(--natal-vermelho-escuro) 100%);
-  box-shadow: 0 0 0 1.5px #fff, 0 3px 8px rgba(0, 0, 0, .35);
+/* selo azul-gelo com floco (o mesmo "Natal em Signária" do site): faixa, quadro do livro e lembrete do carrinho */
+.ivl-visual.ivl-natal .ivl-faixa__selo, .ivl-visual.ivl-natal .ivl-lembrete__selo, .ivl-visual.ivl-natal .ivl-oferta .ivl-oferta__selo {
+  display: inline-flex; align-items: center; gap: .5rem; width: fit-content; margin: 0; padding: .4rem .8rem .35rem; border-radius: 4px;
+  background: linear-gradient(180deg, #e8f8ff 0%, #a9e2ff 100%); color: #0b2a6b; text-shadow: none;
+  box-shadow: 0 0 0 2px #fff, 0 0 12px 2px rgba(120, 214, 255, .75), inset 0 1px 0 #fff;
+  font-family: var(--fonte-rotulo) !important; font-weight: 800; font-size: .8125rem; line-height: 1; letter-spacing: .08em; text-transform: uppercase;
 }
-.ivl-natal .ivl-faixa__selo::after, .ivl-natal .ivl-lembrete__selo::after, .ivl-natal .ivl-oferta .ivl-oferta__selo::after {
-  content: ""; position: absolute; inset: 2px; border: 1px dashed rgba(255, 255, 255, .6); border-radius: 2px; pointer-events: none;
+.ivl-visual.ivl-natal .ivl-faixa__selo::before, .ivl-visual.ivl-natal .ivl-lembrete__selo::before, .ivl-visual.ivl-natal .ivl-oferta .ivl-oferta__selo::before {
+  content: ""; flex: none; width: 1.15em; height: 1.15em; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9'/%3E%3Cpath d='M9.6 4.6 12 6.4l2.4-1.8M9.6 19.4 12 17.6l2.4 1.8'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9'/%3E%3Cpath d='M9.6 4.6 12 6.4l2.4-1.8M9.6 19.4 12 17.6l2.4 1.8'/%3E%3C/svg%3E") center / contain no-repeat;
 }
+.ivl-visual.ivl-natal .ivl-lembrete__selo { margin-right: 8px; }
 
-/* faixa do topo: verde de Natal */
-.ivl-natal .ivl-faixa { background: var(--natal-verde); }
+/* faixa do topo: vermelha, no estilo do quadrinho "Natal R$ 99,90 com cupom IGOR" (borda branca, pontilhado por dentro, azevinho no canto) */
+.ivl-natal .ivl-faixa {
+  position: relative; background: linear-gradient(180deg, #e8303a 0%, var(--natal-vermelho-escuro) 100%); color: #fff;
+  box-shadow: inset 0 0 0 2px #fff;
+}
+.ivl-natal .ivl-faixa::after { content: ""; position: absolute; inset: 5px; border: 1px dashed rgba(255, 255, 255, .6); border-radius: 2px; pointer-events: none; }
+.ivl-natal .ivl-faixa::before {
+  content: ""; position: absolute; left: 10px; bottom: 7px; width: 34px; height: 23px; pointer-events: none; z-index: 1; transform: rotate(12deg);
+  background: url("img/natal/azevinho.svg") center / 100% 100% no-repeat; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .4));
+}
+.ivl-natal .ivl-faixa__dentro { position: relative; z-index: 2; padding-block: 12px; }
 .ivl-natal .ivl-faixa__texto del { color: #fff; text-decoration-color: #fff; }
+.ivl-visual.ivl-natal .ivl-faixa .ivl-cupom { padding: 0 8px; border-radius: 4px; background: var(--lima); color: var(--noite); }
+@media (max-width: 700px) { .ivl-natal .ivl-faixa::before { display: none; } }
 
-/* arte do banner: luzinhas penduradas em cima e neve ondulada embaixo */
-.ivl-natal .box-image { position: relative; overflow: hidden; }
-.ivl-natal .box-image::before {
-  content: ""; position: absolute; z-index: 2; left: 0; right: 0; top: 0; height: 66px; pointer-events: none;
-  background:
-    url("img/natal/luzes-a.svg") repeat-x 0 0 / 480px 66px,
-    url("img/natal/luzes-b.svg") repeat-x 0 0 / 480px 66px,
-    url("img/natal/luzes-c.svg") repeat-x 0 0 / 480px 66px,
-    url("img/natal/luzes-fio.svg") repeat-x 0 0 / 480px 66px;
-}
+/* arte do banner: neve ondulada embaixo com pinheirinhos em cima, e enfeites pendurados (estrelas, pinheirinhos e flocos) caindo sobre a página */
+.ivl-natal .box-image { position: relative; margin-bottom: 52px; }
 .ivl-natal .box-image::after {
-  content: ""; position: absolute; z-index: 2; left: 0; right: 0; bottom: -1px; height: clamp(20px, 3.4vw, 42px); pointer-events: none;
-  background: url("img/natal/neve-borda.svg") repeat-x 0 100% / 400px 100%;
+  content: ""; position: absolute; z-index: 2; left: 0; right: 0; bottom: -1px; height: calc(var(--neve) + 40px); pointer-events: none;
+  background:
+    url("img/natal/neve-borda.svg") repeat-x 0 100% / 400px var(--neve),
+    url("img/natal/pinheiros.svg") repeat-x 0 calc(100% - var(--neve) + 16px) / 336px 48px;
+}
+.ivl-natal .box-image::before {
+  content: ""; position: absolute; z-index: 3; left: 0; right: 0; top: calc(100% - var(--neve)); height: calc(var(--neve) + 70px); pointer-events: none;
+  background:
+    url("img/natal/pendentes-a.svg") repeat-x 0 calc(var(--neve) * 10.4 / 40) / 1440px 67px,
+    url("img/natal/pendentes-b.svg") repeat-x 0 calc(var(--neve) * 29.4 / 40) / 1440px 67px;
+}
+@media (max-width: 759px) {
+  .ivl-natal .box-image::after { background-size: 400px var(--neve), 266px 38px; background-position: 0 100%, 0 calc(100% - var(--neve) + 12px); }
+  .ivl-natal .box-image::before { background-size: 1152px 54px, 1152px 54px; }
+}
+
+/* logo InclusiVR no cabeçalho: brilho ao passar o mouse ou focar (permanente, igual ao site) e gorrinho de Papai Noel no R (só no Natal) */
+.ivl-visual .topbar .logo .site-title { overflow: visible !important; min-width: 0; } /* o tema corta o que passa da caixa; sem isso o brilho sai em retângulo (min-width 0 mantém o tamanho de antes da logo) */
+.ivl-visual .topbar .logo .site-title a { position: relative; transition: filter .4s ease; height: auto; aspect-ratio: 436 / 120; } /* a caixa passa a ter o tamanho exato da logo, para o gorrinho ficar no R em qualquer largura */
+.ivl-visual .topbar .logo .site-title a:hover, .ivl-visual .topbar .logo .site-title a:focus-visible {
+  filter: drop-shadow(0 0 3px rgba(255, 255, 255, .85)) drop-shadow(0 0 10px rgba(49, 245, 255, .95)) drop-shadow(0 0 24px rgba(49, 245, 255, .7));
+}
+.ivl-natal .topbar .logo .site-title a::after {
+  content: ""; position: absolute; left: 88.5%; top: 11%; width: 13.5%; aspect-ratio: 220 / 140; transform: rotate(9deg); pointer-events: none;
+  background: url("img/natal/gorro-papai-noel.svg") center / 100% 100% no-repeat; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .4));
 }
 
 /* vitrine: etiqueta do preço como selo vermelho */
@@ -345,9 +376,7 @@ body.ivl-visual { width: auto !important; max-width: none !important; margin: 0 
 .ivl-visual.ivl-natal .ivl-etiqueta strong { color: #fff; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 
 /* quadro da promoção na página do livro: verde, borda de bengala doce e laço vermelho no meio, em cima */
-.ivl-visual.ivl-natal .ivl-oferta {
-  position: relative; margin-top: 42px; background: var(--natal-verde); box-shadow: 0 14px 28px rgba(16, 4, 72, .28);
-}
+.ivl-visual.ivl-natal .ivl-oferta { position: relative; margin-top: 42px; background: var(--natal-verde); box-shadow: 0 14px 28px rgba(16, 4, 72, .28); }
 .ivl-natal .ivl-oferta::before, .ivl-natal .ivl-lembrete:not(.ivl-lembrete--ok)::before {
   content: ""; position: absolute; inset: -5px; padding: 5px; border-radius: 15px; pointer-events: none;
   background: repeating-linear-gradient(45deg, var(--natal-vermelho) 0 5px, #fff 5px 10px);
@@ -362,9 +391,8 @@ body.ivl-visual { width: auto !important; max-width: none !important; margin: 0 
 .ivl-visual.ivl-natal .ivl-oferta .ivl-oferta__nota { color: #e6f4e4; }
 .ivl-visual.ivl-natal .ivl-oferta .ivl-oferta__brinde { color: #fff; }
 
-/* lembrete do cupom no carrinho e na finalização: verde com borda de bengala doce (quando o cupom já está aplicado, continua o verde-claro de sempre) */
+/* lembrete do cupom no carrinho e na finalização: verde com borda de bengala doce (com o cupom já aplicado, continua o verde-claro de sempre) */
 .ivl-visual.ivl-natal .ivl-lembrete:not(.ivl-lembrete--ok) { position: relative; background: var(--natal-verde); box-shadow: none; margin: 8px 5px 28px; }
 .ivl-visual.ivl-natal .ivl-lembrete:not(.ivl-lembrete--ok) .ivl-cupom { color: #fff; }
-.ivl-natal .ivl-lembrete:not(.ivl-lembrete--ok)::before { border-radius: 15px; }
-@media (max-width: 700px) { .ivl-natal .box-image::before { height: 56px; background-size: 400px 56px; } .ivl-natal .ivl-oferta .ivl-oferta__selo { margin-top: 16px; } }
-@media print { .ivl-natal .box-image::before, .ivl-natal .box-image::after, .ivl-natal .ivl-oferta::after { display: none; } }
+@media (max-width: 700px) { .ivl-natal .ivl-oferta .ivl-oferta__selo { margin-top: 16px; } }
+@media print { .ivl-natal .box-image::before, .ivl-natal .box-image::after, .ivl-natal .ivl-oferta::after, .ivl-natal .topbar .logo .site-title a::after { display: none; } }

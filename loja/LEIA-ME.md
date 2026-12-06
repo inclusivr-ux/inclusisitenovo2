@@ -16,7 +16,7 @@ Prévia no GitHub Pages: https://inclusivr-ux.github.io/inclusisitenovo2/loja/
 
 - `inclusivr-visual.php`: cabeçalho, rodapé, faixa e caixa da campanha (em 12/2026: Natal em Signária, cupom IGOR; em novembro foi a Black November, guardada em `campanhas/black-november-2026/`), etiqueta da vitrine e lembrete do cupom. As datas e os textos da campanha ficam na constante `IVL_CAMPANHA`, no começo do arquivo.
 - `inclusivr-visual/loja.css`: todo o visual da loja (cores, fontes, botões, banner, carrinho, finalização). É o arquivo que mais vai mudar.
-- `inclusivr-visual/img/`: banner (`banner-signaria.webp`) e logo do rodapé. `img/natal/`: desenhos do tema de Natal (luzinhas, neve, laço), copiados de `assets/img/natal/` do site. O tema liga pela chave `tema` de `IVL_CAMPANHA` (`'natal'` põe a classe `ivl-natal` no body); em outra campanha, troque ou apague a chave e os enfeites somem. `inclusivr-visual/fonts/`: as mesmas fontes do site.
+- `inclusivr-visual/img/`: banner (`banner-signaria.webp`) e logo do rodapé. `img/natal/`: desenhos do tema de Natal (neve, pinheirinhos, enfeites pendurados, laço, azevinho, gorrinho da logo), copiados de `assets/img/natal/` do site (`pendentes-a/b.svg` foram montados a partir dos `pend-*.svg`). O tema liga pela chave `tema` de `IVL_CAMPANHA` (`'natal'` põe a classe `ivl-natal` no body); em outra campanha, troque ou apague a chave e os enfeites somem. `inclusivr-visual/fonts/`: as mesmas fontes do site.
 - `inclusivr-cupom-carrinho.php`: campo do cupom em destaque no carrinho (só durante a campanha).
 - `inclusivr-sem-cache-carrinho.php`: impede que o cache guarde carrinho, finalização e minha conta.
 - `inclusivr-analytics.php`: carrega o coletor de estatísticas do site na loja.
