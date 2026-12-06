@@ -350,7 +350,7 @@ body.ivl-visual { width: auto !important; max-width: none !important; margin: 0 
    e entra como segunda camada de fundo (mesmo cover e mesma posição), então fica sempre sobre os personagens. Gerado por loja/ferramentas/gerar-enfeites-banner.py */
 .ivl-visual.ivl-natal .box-image .single-page-img { background-image: url("img/natal/banner-enfeites.svg?v=1"), url("img/banner-signaria.webp?v=1") !important; }
 
-/* arte do banner: neve ondulada embaixo (sem pinheirinhos em pé) e enfeites pendurados (estrelas, pinheirinhos, bolas e flocos) caindo sobre a página */
+/* arte do banner: neve ondulada embaixo (sem pinheirinhos em pé) e enfeites pendurados (só bolinhas, as mesmas do site; gerados por loja/ferramentas/gerar-pendentes-bolas.py) caindo sobre a página */
 .ivl-natal .box-image { position: relative; margin-bottom: 52px; }
 .ivl-natal .box-image::after {
   content: ""; position: absolute; z-index: 2; left: 0; right: 0; bottom: -1px; height: var(--neve); pointer-events: none;

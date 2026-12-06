@@ -30,41 +30,83 @@ def desenho(nome, x, y, w, rot=0, pivo=(0.5, 0.5), sufixo=""):
 partes = []
 
 # Maga Aia: gorro de Papai Noel no alto da cabeça
-partes.append(desenho("gorro-desenho", 832, 30, 165, rot=-6, pivo=(0.5, 0.85), sufixo="aia-"))
+partes.append(desenho("gorro-desenho", 844, 42, 165, rot=-6, pivo=(0.5, 0.85), sufixo="aia-"))
 
 # Abelha: tiarinha com galhos de rena
-partes.append(desenho("chifres", 1003, 52, 100, rot=-8, pivo=(0.5, 0.9), sufixo="ab-"))
+partes.append(desenho("chifres", 1008, 58, 100, rot=-8, pivo=(0.5, 0.9), sufixo="ab-"))
 
 # Onça: cachecol no pescoço
-partes.append(desenho("cachecol", 100, 205, 105, rot=-4, sufixo="on-"))
+partes.append(desenho("cachecol", 113, 212, 78, rot=-4, sufixo="on-"))
 
-# Elefante: neve por cima da cabeça e do dorso (faixa fina que acompanha o contorno, com a borda de baixo ondulada)
-import math
+# Elefante: neve por cima da cabeça e do dorso: monte fofo com topo irregular, borda de baixo com gotinhas de tamanhos diferentes,
+# uma camada de sombra azulada por baixo para dar volume e uns brilhos
+import math, random
 CONTORNO = [(1356, 244), (1376, 231), (1400, 226), (1430, 226), (1465, 227), (1500, 231), (1525, 242), (1544, 258), (1554, 276)]
-def neve(pontos, espessura=15, ondas=14):
-    amostras = []
-    for (x0, y0), (x1, y1) in zip(pontos, pontos[1:]):
-        for k in range(8):
-            t = k / 8
-            amostras.append((x0 + (x1 - x0) * t, y0 + (y1 - y0) * t))
-    amostras.append(pontos[-1])
-    n = len(amostras)
-    topo, base = [], []
-    for i, (x, y) in enumerate(amostras):
-        ax, ay = amostras[max(i - 1, 0)]
-        bx, by = amostras[min(i + 1, n - 1)]
-        dx, dy = bx - ax, by - ay
+
+def reamostrar(pontos, passo):
+    """Pontos igualmente espaçados (passo em px) ao longo da linha, com a direção em cada ponto."""
+    trechos = [(math.dist(a, b), a, b) for a, b in zip(pontos, pontos[1:])]
+    total = sum(t[0] for t in trechos)
+    n = max(2, round(total / passo))
+    saida = []
+    for i in range(n + 1):
+        d = total * i / n
+        for comp, a, b in trechos:
+            if d <= comp + 1e-9:
+                t = d / comp if comp else 0
+                saida.append((a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, (b[0] - a[0]) / comp, (b[1] - a[1]) / comp))
+                break
+            d -= comp
+    return saida
+
+def normal(dx, dy):  # aponta para cima, para fora do bicho
+    return dy, -dx
+
+def borda(pts, lado, volume, rng):
+    """Curva suave que passa pelos pontos, estufando para o lado (+1 cima, -1 baixo); volume(i) dá o quanto estufa."""
+    caminho = []
+    for i in range(len(pts) - 1):
+        (x0, y0), (x1, y1) = pts[i], pts[i + 1]
+        mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+        dx, dy = x1 - x0, y1 - y0
         L = math.hypot(dx, dy) or 1
-        nx, ny = dy / L, -dx / L          # normal para fora (para cima)
+        nx, ny = normal(dx / L, dy / L)
+        v = volume(i) * lado
+        caminho.append(f"Q{mx + nx * v:.1f} {my + ny * v:.1f} {x1:.1f} {y1:.1f}")
+    return caminho
+
+def neve(extra_y=0, espessura=1.0, semente=11):
+    rng = random.Random(semente)
+    cima = reamostrar(CONTORNO, 21)
+    n = len(cima)
+    topo, base = [], []
+    for i, (x, y, dx, dy) in enumerate(cima):
+        nx, ny = normal(dx, dy)
         u = i / (n - 1)
-        e = espessura * (math.sin(math.pi * u) ** 0.6) + 5
-        topo.append((x + nx * 2, y + ny * 2))
-        onda = 3 * abs(math.sin(u * ondas * math.pi))
-        base.append((x - nx * (e + onda), y - ny * (e + onda)))
-    pts = topo + base[::-1]
-    return "M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in pts) + " Z"
-partes.append('<g id="neve-elefante" filter="url(#sombra-neve)">'
-              f'<path d="{neve(CONTORNO)}" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>'
+        corpo = 13 * (math.sin(math.pi * u) ** 0.55) + 6          # espessura do monte
+        topo.append((x + nx * 3.5, y + ny * 3.5 + extra_y))
+        base.append((x - nx * corpo * espessura, y - ny * corpo * espessura + extra_y))
+    # borda de baixo com mais pontos, para as gotinhas
+    base_fina = reamostrar([(x, y) for x, y in base], 11)
+    gotas = [rng.choice((2, 2, 3, 4, 7, 11, 14)) for _ in base_fina]
+    d = f"M{topo[0][0]:.1f} {topo[0][1]:.1f} "
+    d += " ".join(borda(topo, +1, lambda i: 4.5 + (i % 2) * 2, rng))
+    ult = base_fina[-1]
+    d += f" L{ult[0]:.1f} {ult[1]:.1f} "
+    inv = [(x, y) for x, y, _, _ in base_fina][::-1]
+    d += " ".join(borda(inv, +1, lambda i: gotas[::-1][i], rng))   # +1 em ordem invertida = para baixo
+    d += f" L{topo[0][0]:.1f} {topo[0][1]:.1f} Z"
+    return d
+
+def brilho(x, y, r):
+    return (f'<path d="M{x} {y - r} Q{x} {y} {x + r} {y} Q{x} {y} {x} {y + r} Q{x} {y} {x - r} {y} Q{x} {y} {x} {y - r} Z" fill="#fff"/>')
+
+partes.append('<g id="neve-elefante">'
+              f'<path d="{neve(extra_y=4, espessura=1.1)}" fill="#bcd9ee"/>'                      # sombra azulada, um pouco abaixo
+              f'<path d="{neve()}" fill="#fff" stroke="#fff" stroke-width="2.5" stroke-linejoin="round" filter="url(#sombra-neve)"/>'
+              '<path d="M1372 236 Q1400 224 1440 223 Q1470 222 1496 226" fill="none" stroke="#e9f4fc" stroke-width="3" stroke-linecap="round"/>'  # luz do topo
+              '<ellipse cx="1448" cy="224" rx="9" ry="3" fill="#fff"/><ellipse cx="1486" cy="228" rx="7" ry="2.6" fill="#fff"/><ellipse cx="1394" cy="232" rx="6" ry="2.4" fill="#fff"/>'
+              + brilho(1412, 244, 4) + brilho(1512, 240, 3.2) + brilho(1534, 256, 2.6) +
               '</g>')
 
 svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2160 480" width="2160" height="480">'
