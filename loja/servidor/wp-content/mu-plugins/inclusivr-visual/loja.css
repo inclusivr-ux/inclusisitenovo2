@@ -299,3 +299,72 @@ body.ivl-visual { width: auto !important; max-width: none !important; margin: 0 
 .ivl-visual .box-image .single-page-img { background-image: url("img/banner-signaria.webp?v=1") !important; background-size: cover !important; background-position: center center !important; background-repeat: no-repeat !important; height: min(22.222vw, 400px) !important; min-height: 150px !important; }
 .ivl-visual .box-image .single-page-img::after { display: none !important; }
 @media (max-width: 700px) { .ivl-visual .box-image .single-page-img { height: 170px !important; background-position: 38% center !important; } }
+
+/* ===========================================================================
+   Tema de Natal da loja (campanha "Natal em Signária", de 05/12 a 31/12/2026)
+   Mesma estética do site (assets/css/natal.css): selo vermelho, quadro verde com borda de bengala doce e laço,
+   luzinhas e neve. Só vale com a classe .ivl-natal no <body>, que o plugin põe enquanto a campanha tem
+   tema 'natal' (IVL_CAMPANHA['tema']). Tudo parado (nada pisca nem se mexe). Desenhos em img/natal/.
+   =========================================================================== */
+.ivl-visual.ivl-natal { --natal-verde: #17692a; --natal-vermelho: #d22027; --natal-vermelho-escuro: #b3121b; }
+
+/* selo vermelho (como o selo "Natal" dos botões do site): faixa, caixa do livro e lembrete do carrinho */
+.ivl-natal .ivl-faixa__selo, .ivl-natal .ivl-lembrete__selo, .ivl-natal .ivl-oferta .ivl-oferta__selo {
+  position: relative; display: inline-block; padding: 5px 12px 4px; border-radius: 3px; color: #fff; text-shadow: 0 1px 0 rgba(0, 0, 0, .3);
+  background: linear-gradient(180deg, #e8303a 0%, var(--natal-vermelho-escuro) 100%);
+  box-shadow: 0 0 0 1.5px #fff, 0 3px 8px rgba(0, 0, 0, .35);
+}
+.ivl-natal .ivl-faixa__selo::after, .ivl-natal .ivl-lembrete__selo::after, .ivl-natal .ivl-oferta .ivl-oferta__selo::after {
+  content: ""; position: absolute; inset: 2px; border: 1px dashed rgba(255, 255, 255, .6); border-radius: 2px; pointer-events: none;
+}
+
+/* faixa do topo: verde de Natal */
+.ivl-natal .ivl-faixa { background: var(--natal-verde); }
+.ivl-natal .ivl-faixa__texto del { color: #fff; text-decoration-color: #fff; }
+
+/* arte do banner: luzinhas penduradas em cima e neve ondulada embaixo */
+.ivl-natal .box-image { position: relative; overflow: hidden; }
+.ivl-natal .box-image::before {
+  content: ""; position: absolute; z-index: 2; left: 0; right: 0; top: 0; height: 66px; pointer-events: none;
+  background:
+    url("img/natal/luzes-a.svg") repeat-x 0 0 / 480px 66px,
+    url("img/natal/luzes-b.svg") repeat-x 0 0 / 480px 66px,
+    url("img/natal/luzes-c.svg") repeat-x 0 0 / 480px 66px,
+    url("img/natal/luzes-fio.svg") repeat-x 0 0 / 480px 66px;
+}
+.ivl-natal .box-image::after {
+  content: ""; position: absolute; z-index: 2; left: 0; right: 0; bottom: -1px; height: clamp(20px, 3.4vw, 42px); pointer-events: none;
+  background: url("img/natal/neve-borda.svg") repeat-x 0 100% / 400px 100%;
+}
+
+/* vitrine: etiqueta do preço como selo vermelho */
+.ivl-visual.ivl-natal .ivl-etiqueta {
+  background: linear-gradient(180deg, #e8303a 0%, var(--natal-vermelho-escuro) 100%); color: #fff; border-radius: 4px;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--natal-vermelho-escuro), 0 6px 12px rgba(0, 0, 0, .3);
+}
+.ivl-visual.ivl-natal .ivl-etiqueta strong { color: #fff; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+/* quadro da promoção na página do livro: verde, borda de bengala doce e laço vermelho no meio, em cima */
+.ivl-visual.ivl-natal .ivl-oferta {
+  position: relative; margin-top: 42px; background: var(--natal-verde); box-shadow: 0 14px 28px rgba(16, 4, 72, .28);
+}
+.ivl-natal .ivl-oferta::before, .ivl-natal .ivl-lembrete:not(.ivl-lembrete--ok)::before {
+  content: ""; position: absolute; inset: -5px; padding: 5px; border-radius: 15px; pointer-events: none;
+  background: repeating-linear-gradient(45deg, var(--natal-vermelho) 0 5px, #fff 5px 10px);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.ivl-natal .ivl-oferta::after {
+  content: ""; position: absolute; left: 50%; top: -36px; width: 82px; height: 62px; transform: translateX(-50%); pointer-events: none; z-index: 2;
+  background: url("img/natal/laco-vermelho.svg") center / 100% 100% no-repeat;
+}
+.ivl-visual.ivl-natal .ivl-oferta__preco del { color: #fff; text-decoration-color: #fff; }
+.ivl-visual.ivl-natal .ivl-oferta .ivl-oferta__nota { color: #e6f4e4; }
+.ivl-visual.ivl-natal .ivl-oferta .ivl-oferta__brinde { color: #fff; }
+
+/* lembrete do cupom no carrinho e na finalização: verde com borda de bengala doce (quando o cupom já está aplicado, continua o verde-claro de sempre) */
+.ivl-visual.ivl-natal .ivl-lembrete:not(.ivl-lembrete--ok) { position: relative; background: var(--natal-verde); box-shadow: none; margin: 8px 5px 28px; }
+.ivl-visual.ivl-natal .ivl-lembrete:not(.ivl-lembrete--ok) .ivl-cupom { color: #fff; }
+.ivl-natal .ivl-lembrete:not(.ivl-lembrete--ok)::before { border-radius: 15px; }
+@media (max-width: 700px) { .ivl-natal .box-image::before { height: 56px; background-size: 400px 56px; } .ivl-natal .ivl-oferta .ivl-oferta__selo { margin-top: 16px; } }
+@media print { .ivl-natal .box-image::before, .ivl-natal .box-image::after, .ivl-natal .ivl-oferta::after { display: none; } }

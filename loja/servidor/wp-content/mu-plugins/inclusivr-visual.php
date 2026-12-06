@@ -14,7 +14,7 @@
  */
 if (!defined('ABSPATH')) exit;
 
-define('IVL_VERSAO', '1.0.6');
+define('IVL_VERSAO', '1.0.7');
 /* false = o visual novo só aparece com ?visual=previa no endereço (para conferir antes). */
 define('IVL_PUBLICO', true);
 const IVL_SITE = 'https://inclusivr.com.br/';
@@ -22,6 +22,7 @@ const IVL_CAMPANHA = [
     'nome'    => 'Natal em Signária',   /* selo da faixa, da caixa do livro e do lembrete */
     'promo'   => 'promo de Natal',       /* nos textos corridos: "o desconto da promo de Natal..." */
     'rotulo'  => 'Promoção de Natal',    /* leitor de tela (aria-label da faixa) */
+    'tema'    => 'natal',               /* enfeites do CSS (classe ivl-natal no body); outra palavra = sem enfeites */
     'cupom'   => 'IGOR',
     'produto' => 16,
     'inicio'  => '2026-12-05T00:00:00-03:00',
@@ -93,7 +94,10 @@ add_action('wp', function () {
 
     add_filter('body_class', function ($classes) {
         $classes[] = 'ivl-visual';
-        if (ivl_campanha()) $classes[] = 'ivl-campanha';
+        if (ivl_campanha()) {
+            $classes[] = 'ivl-campanha';
+            if ((IVL_CAMPANHA['tema'] ?? '') === 'natal') $classes[] = 'ivl-natal';
+        }
         return $classes;
     });
 
