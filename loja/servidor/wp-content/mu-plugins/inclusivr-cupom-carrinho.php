@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: InclusiVR Cupom no carrinho (loja)
- * Description: No carrinho da campanha (Black November), deixa o campo do cupom aberto, grande e logo abaixo do total, e mostra o preço final já com o desconto assim que o cupom é aplicado. A pessoa continua digitando o código. Para voltar ao carrinho de antes, apague este arquivo.
+ * Description: No carrinho da campanha em vigor (Natal em Signária), deixa o campo do cupom aberto, grande e logo abaixo do total, e mostra o preço final já com o desconto assim que o cupom é aplicado. A pessoa continua digitando o código. Para voltar ao carrinho de antes, apague este arquivo.
  * Version: 1.0.0
  * Author: InclusiVR
  *

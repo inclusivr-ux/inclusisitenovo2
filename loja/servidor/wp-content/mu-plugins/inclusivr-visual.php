@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: InclusiVR Visual (loja)
- * Description: Deixa a loja com a identidade do site inclusivr.com.br e destaca a campanha Black November (cupom IGOR). Não mexe no tema nem nos produtos: para voltar ao visual antigo, apague este arquivo.
+ * Description: Deixa a loja com a identidade do site inclusivr.com.br e destaca a campanha em vigor (Natal em Signária, cupom IGOR). Não mexe no tema nem nos produtos: para voltar ao visual antigo, apague este arquivo.
  * Version: 1.0.0
  * Author: InclusiVR
  *
@@ -19,12 +19,14 @@ define('IVL_VERSAO', '1.0.6');
 define('IVL_PUBLICO', true);
 const IVL_SITE = 'https://inclusivr.com.br/';
 const IVL_CAMPANHA = [
-    'nome'    => 'Black November',
+    'nome'    => 'Natal em Signária',   /* selo da faixa, da caixa do livro e do lembrete */
+    'promo'   => 'promo de Natal',       /* nos textos corridos: "o desconto da promo de Natal..." */
+    'rotulo'  => 'Promoção de Natal',    /* leitor de tela (aria-label da faixa) */
     'cupom'   => 'IGOR',
     'produto' => 16,
-    'inicio'  => '2026-11-01T00:00:00-03:00',
-    'fim'     => '2026-11-30T23:59:59-03:00',
-    'fim_txt' => '30 de novembro',
+    'inicio'  => '2026-12-05T00:00:00-03:00',
+    'fim'     => '2026-12-31T23:59:59-03:00',
+    'fim_txt' => '31 de dezembro',
     'artista' => 'IGOR é o cupom do artista: quem compra com ele apoia o Igor Bucioli, o artista surdo que desenhou o livro.',
     'brinde'  => 'De presente: um marca-páginas exclusivo de Signária, assinado pelo Igor e pelo Luciano.',
 ];
@@ -136,7 +138,7 @@ add_action('wp', function () {
         $c = ivl_campanha();
         if (!$c || !function_exists('WC') || !WC()->cart || WC()->cart->is_empty()) return;
         if (ivl_cupom_no_carrinho($c)) {
-            echo '<div class="ivl-lembrete ivl-lembrete--ok" role="status"><p><strong>Cupom ' . esc_html($c['cupom']) . ' aplicado.</strong> O desconto da ' . esc_html(IVL_CAMPANHA['nome']) . ' já está no total.</p></div>';
+            echo '<div class="ivl-lembrete ivl-lembrete--ok" role="status"><p><strong>Cupom ' . esc_html($c['cupom']) . ' aplicado.</strong> O desconto da ' . esc_html(IVL_CAMPANHA['promo']) . ' já está no total.</p></div>';
             return;
         }
         echo '<div class="ivl-lembrete"><p><span class="ivl-lembrete__selo">' . esc_html(IVL_CAMPANHA['nome']) . '</span> Com o cupom <strong class="ivl-cupom">' . esc_html($c['cupom']) . '</strong>, o livro sai por <strong>' . esc_html(ivl_dinheiro($c['por'])) . '</strong>.</p>'
@@ -151,7 +153,7 @@ add_action('wp', function () {
         if ($c) {
             $aplicado = ivl_cupom_no_carrinho($c);
             $no_carrinho = function_exists('is_cart') && (is_cart() || is_checkout());
-            echo '<div class="ivl-faixa" id="ivl-faixa" role="region" aria-label="Promoção ' . esc_attr(IVL_CAMPANHA['nome']) . '"><div class="ivl-faixa__dentro">'
+            echo '<div class="ivl-faixa" id="ivl-faixa" role="region" aria-label="' . esc_attr(IVL_CAMPANHA['rotulo']) . '"><div class="ivl-faixa__dentro">'
                 . '<span class="ivl-faixa__selo">' . esc_html(IVL_CAMPANHA['nome']) . '</span>'
                 . ($aplicado
                     ? '<p class="ivl-faixa__texto">Cupom <strong class="ivl-cupom">' . esc_html($c['cupom']) . '</strong> aplicado: o livro SinalizaAção sai por <strong>' . esc_html(ivl_dinheiro($c['por'])) . '</strong> (mais o frete).</p>'

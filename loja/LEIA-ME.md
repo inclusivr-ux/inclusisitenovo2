@@ -14,7 +14,7 @@ Prévia no GitHub Pages: https://inclusivr-ux.github.io/inclusisitenovo2/loja/
 
 ### Dentro de `servidor/wp-content/mu-plugins/`
 
-- `inclusivr-visual.php`: cabeçalho, rodapé, faixa e caixa da campanha (Black November, cupom IGOR), etiqueta da vitrine e lembrete do cupom. As datas e os textos da campanha ficam na constante `IVL_CAMPANHA`, no começo do arquivo.
+- `inclusivr-visual.php`: cabeçalho, rodapé, faixa e caixa da campanha (em 12/2026: Natal em Signária, cupom IGOR; em novembro foi a Black November, guardada em `campanhas/black-november-2026/`), etiqueta da vitrine e lembrete do cupom. As datas e os textos da campanha ficam na constante `IVL_CAMPANHA`, no começo do arquivo.
 - `inclusivr-visual/loja.css`: todo o visual da loja (cores, fontes, botões, banner, carrinho, finalização). É o arquivo que mais vai mudar.
 - `inclusivr-visual/img/`: banner (`banner-signaria.webp`) e logo do rodapé. `inclusivr-visual/fonts/`: as mesmas fontes do site.
 - `inclusivr-cupom-carrinho.php`: campo do cupom em destaque no carrinho (só durante a campanha).
@@ -46,5 +46,5 @@ Fica de fora, de propósito: o tema (`ecommerce-landing-page`), o WooCommerce e 
 - **Esta pasta não vai para o `public_html` do site.** Ao publicar o site, envie só os arquivos do site. Se `loja/` for parar lá por engano, o `.htaccess` desta pasta bloqueia tudo (o GitHub Pages ignora esse arquivo).
 - O repositório é público. Nada desta pasta tem senha ou chave. Nunca traga para cá o `wp-config.php`, cópias do banco, pedidos ou dados de clientes.
 - Os arquivos de `servidor/` são guardados sem conversão de quebra de linha (regra no `.gitattributes` da raiz), para continuarem idênticos aos do servidor.
-- A prévia é uma foto: a faixa da Black November, os preços e o carrinho ficam como estavam no dia em que foi gerada (26/11/2026). Botões e formulários não fazem nada. As imagens dos produtos e o CSS do tema e do WooCommerce vêm da loja no ar.
+- A prévia é uma foto: a faixa e a caixa da campanha, os preços e o carrinho ficam como estavam no dia em que foi gerada (26/11/2026; os textos da campanha foram trocados à mão para o Natal em 06/12/2026, até a prévia ser gerada de novo). Botões e formulários não fazem nada. As imagens dos produtos e o CSS do tema e do WooCommerce vêm da loja no ar.
 - Para gerar a prévia de novo: `pip install playwright && playwright install chromium`, depois `python3 loja/ferramentas/atualizar-previa.py` na raiz do repositório. O script abre a loja como um visitante novo (sem login), por isso não pega dados de ninguém.
