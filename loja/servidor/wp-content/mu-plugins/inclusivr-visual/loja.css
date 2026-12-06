@@ -346,6 +346,10 @@ body.ivl-visual { width: auto !important; max-width: none !important; margin: 0 
   background: url("img/natal/azevinho.svg") center / 100% 100% no-repeat; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .4));
 }
 
+/* enfeites na arte do banner: gorro na Aia, tiara de rena na abelha, cachecol na onça e neve no elefante. O SVG tem o mesmo tamanho do banner (2160 x 480)
+   e entra como segunda camada de fundo (mesmo cover e mesma posição), então fica sempre sobre os personagens. Gerado por loja/ferramentas/gerar-enfeites-banner.py */
+.ivl-visual.ivl-natal .box-image .single-page-img { background-image: url("img/natal/banner-enfeites.svg?v=1"), url("img/banner-signaria.webp?v=1") !important; }
+
 /* arte do banner: neve ondulada embaixo (sem pinheirinhos em pé) e enfeites pendurados (estrelas, pinheirinhos, bolas e flocos) caindo sobre a página */
 .ivl-natal .box-image { position: relative; margin-bottom: 52px; }
 .ivl-natal .box-image::after {
