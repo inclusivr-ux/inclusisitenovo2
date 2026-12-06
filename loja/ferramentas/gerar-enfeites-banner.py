@@ -7,11 +7,13 @@ em qualquer largura de tela. Os desenhos vêm de assets/img/natal/ (os mesmos do
 Posições em pixels do banner original (2160 x 480); ajuste os números aqui e rode de novo:
     python3 loja/ferramentas/gerar-enfeites-banner.py
 """
-import re, pathlib
+import re, pathlib, base64
 
 RAIZ = pathlib.Path(__file__).resolve().parents[2]
 NATAL = RAIZ / "assets/img/natal"
-SAIDA = RAIZ / "loja/servidor/wp-content/mu-plugins/inclusivr-visual/img/natal/banner-enfeites.svg"
+PASTA = RAIZ / "loja/servidor/wp-content/mu-plugins/inclusivr-visual/img/natal"
+SAIDA = PASTA / "banner-enfeites.svg"
+SAIDA_ABELHA = PASTA / "banner-abelha.svg"   # abelha (separada do banner por separar-abelha.py) + tiara: flutua no CSS
 
 def desenho(nome, x, y, w, rot=0, pivo=(0.5, 0.5), sufixo=""):
     """Põe um SVG do site (pelo nome) na posição x, y, com largura w; rot em graus em volta do pivô (fração da caixa)."""
@@ -32,11 +34,13 @@ partes = []
 # Maga Aia: gorro de Papai Noel no alto da cabeça
 partes.append(desenho("gorro-desenho", 852, 66, 148, rot=-6, pivo=(0.5, 0.85), sufixo="aia-"))
 
-# Abelha: tiarinha com galhos de rena
-partes.append(desenho("chifres", 1008, 63, 100, rot=-8, pivo=(0.5, 0.9), sufixo="ab-"))
+# Abelha: tiarinha com galhos de rena (vai no SVG da abelha, para flutuar junto com ela)
+tiara = desenho("chifres", 1008, 63, 100, rot=-8, pivo=(0.5, 0.9), sufixo="ab-")
 
 # Onça: cachecol no pescoço
 partes.append(desenho("cachecol", 123, 218, 58, rot=-4, sufixo="on-"))
+
+NEVE_ELEFANTE = False   # a equipe achou a neve pouco bonita: no lugar, guirlanda na tromba (mude para True para a neve voltar)
 
 # Elefante: pedacinhos de neve (tufos soltos) sobre a cabeça e o dorso, com sombra azulada por baixo e uma gotinha ou outra
 import math
@@ -75,7 +79,11 @@ for u, w, h, gotas in TUFOS:
                 f'<ellipse cx="{-w * .12:.1f}" cy="{-h * .72:.1f}" rx="{w * .16:.1f}" ry="1.6" fill="#eef7fd"/>'
                 '</g>')
 neve.append('</g>')
-partes.append("".join(neve))
+if NEVE_ELEFANTE:
+    partes.append("".join(neve))
+
+# Elefante: guirlanda de Natal (a coroa de azevinho com laço vermelho do site) pendurada na tromba
+partes.append(desenho("coroa", 1294, 300, 70, rot=-8, sufixo="co-"))
 
 svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2160 480" width="2160" height="480">'
        '<defs>'
@@ -84,3 +92,12 @@ svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2160 480" width="21
        '</defs>' + "".join(partes) + '</svg>\n')
 SAIDA.write_text(svg, encoding="utf-8")
 print("gerado:", SAIDA.relative_to(RAIZ), len(svg), "bytes")
+
+# SVG só da abelha (a imagem dela, do mesmo tamanho do banner, embutida) com a tiara; o CSS faz esse conjunto flutuar
+sprite = base64.b64encode((PASTA / "banner-abelha.webp").read_bytes()).decode()
+svg_abelha = ('<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 2160 480" width="2160" height="480">'
+              '<defs><filter id="sombra" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity=".35"/></filter></defs>'
+              f'<image x="0" y="0" width="2160" height="480" href="data:image/webp;base64,{sprite}" xlink:href="data:image/webp;base64,{sprite}"/>'
+              + tiara + '</svg>\n')
+SAIDA_ABELHA.write_text(svg_abelha, encoding="utf-8")
+print("gerado:", SAIDA_ABELHA.relative_to(RAIZ), len(svg_abelha), "bytes")
