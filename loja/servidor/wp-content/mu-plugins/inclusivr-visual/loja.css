@@ -323,15 +323,18 @@ body.ivl-visual { width: auto !important; max-width: none !important; margin: 0 
 }
 .ivl-visual.ivl-natal .ivl-lembrete__selo { margin-right: 8px; }
 
-/* faixa do topo: verde com contorno de bengala doce, como o quadro grande da página do livro; o selo é o "Promo de Natal!" vermelho do site */
+/* faixa do topo: verde com contorno de luzinhas de Natal; o selo é o "Promo de Natal!" vermelho do site */
 .ivl-natal .ivl-faixa { position: relative; background: var(--natal-verde); color: #fff; }
+/* contorno de luzinhas de Natal (fio escuro com bolinhas coloridas e brilho), paradas, nada pisca */
 .ivl-natal .ivl-faixa::before {
-  content: ""; position: absolute; inset: 0; padding: 5px; pointer-events: none;
-  background: repeating-linear-gradient(45deg, var(--natal-vermelho) 0 5px, #fff 5px 10px);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background:
+    url("img/natal/luzes-faixa-h.svg") repeat-x 0 0 / 72px 14px,
+    url("img/natal/luzes-faixa-h.svg") repeat-x 0 100% / 72px 14px,
+    url("img/natal/luzes-faixa-v.svg") repeat-y 0 0 / 14px 72px,
+    url("img/natal/luzes-faixa-v.svg") repeat-y 100% 0 / 14px 72px;
 }
-.ivl-natal .ivl-faixa__dentro { position: relative; z-index: 2; padding-block: 14px; }
+.ivl-natal .ivl-faixa__dentro { position: relative; z-index: 2; padding-block: 20px; }
 .ivl-natal .ivl-faixa__texto del { color: #fff; text-decoration-color: #fff; }
 .ivl-visual.ivl-natal .ivl-faixa .ivl-cupom { padding: 0 8px; border-radius: 4px; background: var(--lima); color: var(--noite); }
 .ivl-visual.ivl-natal .ivl-faixa__selo {
@@ -396,6 +399,7 @@ body.ivl-visual { width: auto !important; max-width: none !important; margin: 0 
   content: ""; position: absolute; left: 50%; top: -36px; width: 82px; height: 62px; transform: translateX(-50%); pointer-events: none; z-index: 2;
   background: url("img/natal/laco-vermelho.svg") center / 100% 100% no-repeat;
 }
+.ivl-natal .ivl-oferta .ivl-botao { justify-self: center; margin-top: 6px; } /* o botão fica centralizado no quadro */
 .ivl-visual.ivl-natal .ivl-oferta__preco del { color: #fff; text-decoration-color: #fff; }
 .ivl-visual.ivl-natal .ivl-oferta .ivl-oferta__nota { color: #e6f4e4; }
 .ivl-visual.ivl-natal .ivl-oferta .ivl-oferta__brinde { color: #fff; }
