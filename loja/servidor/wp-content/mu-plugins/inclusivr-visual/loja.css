@@ -29,7 +29,7 @@
 .ivl-visual .screen-reader-text { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ---------- faixa da campanha (topo) ---------- */
-.ivl-faixa { background: var(--preto); color: var(--branco); border-bottom: 2px solid var(--lima); }
+.ivl-faixa { background: var(--preto); color: var(--branco); border-bottom: 0; } /* sem linha lima embaixo da faixa (06/12/2026) */
 .ivl-faixa__dentro { max-width: 1200px; margin: 0 auto; padding: 10px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 16px; text-align: center; }
 .ivl-faixa__selo { font-family: var(--fonte-rotulo) !important; font-weight: 800; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--preto); background: var(--lima); padding: 3px 10px; border-radius: 4px; }
 .ivl-visual .ivl-faixa__texto { margin: 0; font-size: .98rem; color: var(--branco); }
