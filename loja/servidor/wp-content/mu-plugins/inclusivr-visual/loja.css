@@ -64,19 +64,22 @@
 .ivl-visual .main-navigation .ivl-menu-site > a { color: var(--lilas) !important; }
 .ivl-visual .main-navigation .ivl-menu-site > a::before { content: "\2190\00a0"; }
 .ivl-visual .myaccount-icon i, .ivl-visual .cart-no a i {
-  width: 44px; height: 44px; line-height: 40px !important; text-align: center; border-radius: 9999px !important;
+  /* o tema põe 10px de espaço por dentro, que empurrava o desenho para baixo: flex centra o ícone na bolinha (06/12/2026) */
+  display: inline-flex; align-items: center; justify-content: center; padding: 0 !important; vertical-align: middle;
+  width: 44px; height: 44px; line-height: 1 !important; text-align: center; border-radius: 9999px !important;
   background: transparent !important; color: var(--branco) !important; border: 2px solid rgba(255, 255, 255, .55); font-size: 17px;
 }
 .ivl-visual .myaccount-icon:hover i, .ivl-visual .cart-no a:hover i { border-color: var(--aqua); box-shadow: var(--brilho-aqua); }
 .ivl-visual .toggle-nav button, .ivl-visual .toggle-nav i {
   background: transparent !important; color: var(--branco) !important; border-radius: 9999px !important;
 }
-.ivl-visual .toggle-nav button { border: 2px solid rgba(255, 255, 255, .55) !important; width: 46px; height: 44px; }
+.ivl-visual .toggle-nav button { border: 2px solid rgba(255, 255, 255, .55) !important; width: 46px; height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+.ivl-visual .toggle-nav button i { margin: 0; }
 .ivl-visual .sidenav { background: var(--noite) !important; }
 .ivl-visual .sidenav .closebtn, .ivl-visual .sidenav .closebtn i { color: var(--branco) !important; }
 
-/* faixa com a arte do livro (abaixo do cabeçalho) */
-.ivl-visual .box-image { border-bottom: 2px solid var(--lima); }
+/* faixa com a arte do livro (abaixo do cabeçalho): sem linha lima embaixo (pedido de 06/12/2026) */
+.ivl-visual .box-image { border-bottom: 0; }
 
 /* ---------- títulos e textos das páginas ---------- */
 .ivl-visual .woocommerce-products-header__title, .ivl-visual h1.page-title { font-size: clamp(1.9rem, 1.4rem + 2vw, 2.75rem); margin: 0 0 8px; }
