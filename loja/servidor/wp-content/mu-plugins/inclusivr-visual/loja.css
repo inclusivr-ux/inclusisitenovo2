@@ -419,12 +419,12 @@ body.ivl-visual { width: auto !important; max-width: none !important; margin: 0 
 .ivl-visual.ivl-natal .box-image .single-page-img { position: relative; background-image: url("img/natal/banner-enfeites.svg?v=5"), url("img/natal/banner-fundo.webp?v=2") !important; }
 /* Natal: o fundo é outro (sem a abelha, que flutua, e sem o elefante, que mexe a tromba como o do dia a dia) e o azevinho da orelha entra por cima do elefante */
 .ivl-visual.ivl-natal .box-image .single-page-img::before {
-  background-image: url("img/natal/banner-azevinho.svg?v=2"), url("img/ele-banner-tromba.webp?v=1"), url("img/ele-banner-corpo.webp?v=1");
+  background-image: url("img/natal/banner-azevinho.svg?v=3"), url("img/ele-banner-tromba.webp?v=1"), url("img/ele-banner-corpo.webp?v=1");
   background-size: cover, calc(var(--k) * 310) auto, calc(var(--k) * 386) auto;
   background-position: calc(var(--fx) * 100%) center, calc(var(--x0) + var(--k) * 1182) calc(var(--y0) + var(--k) * 237), calc(var(--x0) + var(--k) * 1182) calc(var(--y0) + var(--k) * 172);
 }
 @media (prefers-reduced-motion: reduce) {
-  .ivl-visual.ivl-natal .box-image .single-page-img::before { background-image: url("img/natal/banner-azevinho.svg?v=2"), url("img/ele-banner-quieta.webp?v=1"), url("img/ele-banner-corpo.webp?v=1"); }
+  .ivl-visual.ivl-natal .box-image .single-page-img::before { background-image: url("img/natal/banner-azevinho.svg?v=3"), url("img/ele-banner-quieta.webp?v=1"), url("img/ele-banner-corpo.webp?v=1"); }
 }
 /* a abelha (com a tiara) é uma camada à parte, do mesmo tamanho do banner e com o mesmo cover, que sobe e desce devagar */
 .ivl-visual.ivl-natal .box-image .single-page-img::after {

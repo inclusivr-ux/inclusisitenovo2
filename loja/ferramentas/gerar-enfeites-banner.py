@@ -84,7 +84,7 @@ if NEVE_ELEFANTE:
     partes.append("".join(neve))
 
 # Elefante: azevinho (folhas e frutinhas do site) preso na orelha, como uma presilha (vai em arquivo à parte, para ficar por cima do elefante)
-azevinho = desenho("azevinho", 1392, 229, 46, rot=-22, sufixo="az-")
+azevinho = desenho("azevinho", 1384, 222, 46, rot=-22, sufixo="az-")
 
 # Flocos de neve no céu azul do banner (só nos pedaços de céu, longe dos personagens): (x, y, tamanho, tipo)
 # tipo "f" = floco com seis braços; "p" = pontinho de neve
