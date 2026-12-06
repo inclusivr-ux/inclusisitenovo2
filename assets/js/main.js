@@ -698,7 +698,13 @@
       caixa.classList.toggle('video-auto--parado', v.paused);
       b.setAttribute('aria-label', v.paused ? 'Tocar o vídeo' : 'Pausar o vídeo');
     };
-    var tocar = function () { var p = v.play(); if (p && p.catch) p.catch(mostrar); };
+    /* se o aparelho barrou o início sozinho (ex.: economia de bateria do iPhone), o primeiro toque na página toca o vídeo que está à vista */
+    var barrado = false, visivel = false;
+    var tocar = function () { var p = v.play(); if (p && p.catch) p.catch(function () { barrado = true; mostrar(); }); };
+    document.addEventListener('pointerup', function (e) {
+      if (!barrado || !visivel || !v.paused || pausadoPelaPessoa || caixa.contains(e.target)) return;
+      barrado = false; tocar();
+    }, { passive: true });
     b.addEventListener('click', function () {
       if (v.paused) { pausadoPelaPessoa = false; tocar(); } else { pausadoPelaPessoa = true; v.pause(); }
     });
@@ -707,6 +713,7 @@
     v.addEventListener('pause', mostrar);
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (ents) {
+        visivel = ents[0].isIntersecting;
         if (ents[0].isIntersecting) { if (podeSozinho()) tocar(); }
         else if (!v.paused) v.pause();
       }, { threshold: .35 }).observe(caixa);
