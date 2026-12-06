@@ -21,6 +21,7 @@ const IVL_SITE = 'https://inclusivr.com.br/';
 const IVL_CAMPANHA = [
     'nome'    => 'Natal em Signária',   /* selo da faixa, da caixa do livro e do lembrete */
     'promo'   => 'promo de Natal',       /* nos textos corridos: "o desconto da promo de Natal..." */
+    'selo_faixa' => 'Promo de Natal!',   /* texto do selo vermelho da faixa do topo (sem esta chave, usa 'nome') */
     'rotulo'  => 'Promoção de Natal',    /* leitor de tela (aria-label da faixa) */
     'tema'    => 'natal',               /* enfeites do CSS (classe ivl-natal no body); outra palavra = sem enfeites */
     'cupom'   => 'IGOR',
@@ -158,7 +159,7 @@ add_action('wp', function () {
             $aplicado = ivl_cupom_no_carrinho($c);
             $no_carrinho = function_exists('is_cart') && (is_cart() || is_checkout());
             echo '<div class="ivl-faixa" id="ivl-faixa" role="region" aria-label="' . esc_attr(IVL_CAMPANHA['rotulo']) . '"><div class="ivl-faixa__dentro">'
-                . '<span class="ivl-faixa__selo">' . esc_html(IVL_CAMPANHA['nome']) . '</span>'
+                . '<span class="ivl-faixa__selo">' . esc_html(IVL_CAMPANHA['selo_faixa'] ?? IVL_CAMPANHA['nome']) . '</span>'
                 . ($aplicado
                     ? '<p class="ivl-faixa__texto">Cupom <strong class="ivl-cupom">' . esc_html($c['cupom']) . '</strong> aplicado: o livro SinalizaAção sai por <strong>' . esc_html(ivl_dinheiro($c['por'])) . '</strong> (mais o frete).</p>'
                     : '<p class="ivl-faixa__texto">Com o cupom <strong class="ivl-cupom">' . esc_html($c['cupom']) . '</strong>, o livro SinalizaAção sai de <del>' . esc_html(ivl_dinheiro($c['de'])) . '</del> por <strong>' . esc_html(ivl_dinheiro($c['por'])) . '</strong> até ' . esc_html(IVL_CAMPANHA['fim_txt']) . '.</p>');
