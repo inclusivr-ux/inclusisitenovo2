@@ -59,13 +59,13 @@ window.INCLUSIVR_CONFIG = {
     id: 'natal-2026',
     nome: 'Natal',
     inicio: '2026-12-05T00:00:00-03:00',
-    fim: '2026-12-24T23:59:59-03:00',
+    fim: '2026-12-31T23:59:59-03:00',
     cupom: 'IGOR',
     /* Durante a campanha, o preço mostrado no site muda para este: */
     preco: { de: 'R$ 149,90', por: 'R$ 99,90' },
     /* O cupom aparece em destaque ao lado do preço ("com o cupom IGOR"); a nota completa a informação. */
     notaPreco: 'Um cupom por pedido. O valor final aparece na loja.',
-    chamada: 'Natal em Signária: com o cupom {cupom}, o livro sai de R$ 149,90 por R$ 99,90 até 24 de dezembro.',
+    chamada: 'Natal em Signária: com o cupom {cupom}, o livro sai de R$ 149,90 por R$ 99,90 até 31 de dezembro.',
     cupomHistoria: '{cupom} é o cupom do artista: quem compra com ele apoia o Igor Bucioli, o artista surdo que desenhou o livro.',
     /* Caixa da campanha no botão "Livro SinalizaAção" do topo do início:
        'abaixo' = logo abaixo do botão (pedido de 28/10); 'acima' = no canto de cima do botão. */
@@ -211,7 +211,7 @@ window.INCLUSIVR_CONFIG = {
       campanha: {
         chamada: 'Encontre os cinco animais: no Natal, o prêmio é o cupom *{cupom}*, com o livro por R$ 99,90.',
         desconto: 'Cupom {cupom}',
-        texto: 'Seu Zé agradece a ajuda! No Natal, o presente dele é o cupom {cupom}: com ele, o livro SinalizaAção sai por R$ 99,90 até 24 de dezembro.',
+        texto: 'Seu Zé agradece a ajuda! No Natal, o presente dele é o cupom {cupom}: com ele, o livro SinalizaAção sai por R$ 99,90 até 31 de dezembro.',
         instrucoes: 'É só usar o cupom {cupom} na loja. Um cupom por pedido.'
       }
     },
