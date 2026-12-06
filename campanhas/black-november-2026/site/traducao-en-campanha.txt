@@ -1,0 +1,12 @@
+Linhas do assets/js/traducao-en.js da Black November 2026 (português -> inglês).
+Para reusar, cole no dicionário os textos que continuarem valendo e troque as datas e o nome da campanha nas duas pontas.
+
+    "Black November": "Black November",
+    "De presente: um marca-páginas exclusivo de Signária, assinado pelo Igor e pelo Luciano.": "As a gift: an exclusive Signária bookmark, signed by Igor and Luciano.",
+    "Encontre os cinco animais: em novembro, o prêmio é o cupom": "Find all five animals: in November, the prize is the code",
+    "Black November: com o cupom": "Black November: with the code",
+    ", o livro sai de R$ 149,90 por R$ 99,90 até 30 de novembro.": ", the book drops from R$ 149.90 to R$ 99.90 until 30 November.",
+    "Como funciona a Black November?": "How does Black November work?",
+    "De 1º a 30 de novembro de 2026, use o cupom": "From 1 to 30 November 2026, use the code",
+    "Em novembro, o livro também vai com um marca-páginas exclusivo de Signária, assinado pelo Igor e pelo Luciano.": "In November, the book also comes with an exclusive Signária bookmark, signed by Igor and Luciano.",
+    'Seu Zé agradece a ajuda! Em novembro, o presente dele é o cupom IGOR: com ele, o livro SinalizaAção sai por R$ 99,90 até 30 de novembro.': 'Seu Zé thanks you for your help! In November, his gift is the IGOR code: with it, the SinalizaAção book costs R$ 99.90 until 30 November.',
