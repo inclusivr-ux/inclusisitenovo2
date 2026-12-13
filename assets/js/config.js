@@ -145,7 +145,7 @@ window.INCLUSIVR_CONFIG = {
      --------------------------------------------------------------------------- */
   formularios: {
     contato: '',
-    newsletter: '',
+    newsletter: 'https://d2a0cc5a.sibforms.com/serve/MUIFANT0MejhlgpfhHVwSUTHIG-p_YOpbVChPX3Jlu7zcevYvx3SzCYvSrRdHcqIn9OtePS5AMNj7ba3IyMpEupfEyho45HoBI1dgvW7m_bCppksoAA0t3FsZfnjkFXPSP-u5j1WPaRffWi06JkDBOXtdJTt06G0U4O-w7LsvmtQvVZ_CR9WAnvIRtySJ-RObOUg-Hi70-AK9w4miw==',
     listaEspera: ''
   },
 

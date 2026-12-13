@@ -26,7 +26,7 @@
 
   var TIPOS = {
     contato: { sucesso: 'Mensagem enviada! Vamos responder por e-mail, em breve.', assunto: 'Contato pelo site' },
-    newsletter: { sucesso: 'Inscrição feita! A próxima InclusiNews chega no seu e-mail.', assunto: 'Quero assinar a InclusiNews' },
+    newsletter: { sucesso: 'Falta um passo: abra o e-mail que mandamos agora e confirme a inscrição. Se não achar, veja na caixa de spam.', assunto: 'Quero assinar a InclusiNews' },
     'lista-espera': { sucesso: 'Pronto! Avisamos você por e-mail quando lançar.', assunto: 'Lista de espera' }
   };
 
@@ -114,6 +114,14 @@
       if (perfil && sel.querySelector('option[value="' + perfil + '"]')) sel.value = perfil;
     }
 
+    /* a pessoa confirmou no e-mail e voltou para cá (.../?inclusinews=confirmada#inclusinews) */
+    if (tipo === 'newsletter' && /[?&]inclusinews=confirmada(&|$)/.test(window.location.search)) {
+      setTimeout(function () {
+        estado(form, 'sucesso', 'Inscrição confirmada! A InclusiNews chega no seu e-mail uma vez por mês, no máximo.');
+        form.querySelector('.form__estado').scrollIntoView({ block: 'center', behavior: 'instant' });
+      }, 600);
+    }
+
     /* depois da primeira tentativa, o erro some assim que o campo fica certo.
        (Erros novos só aparecem no envio: assim nada muda de lugar enquanto a pessoa clica.) */
     function revalidar(e) {
@@ -149,10 +157,21 @@
         return;
       }
       if (botao) { botao.setAttribute('aria-busy', 'true'); botao.disabled = true; botao.textContent = 'Enviando…'; }
-      var dados = new FormData(form);
-      dados.append('origem', window.location.href);
-      if (form.getAttribute('data-assunto')) dados.append('assunto', form.getAttribute('data-assunto'));
-      fetch(destino, { method: 'POST', body: dados, headers: { 'Accept': 'application/json' } })
+      /* InclusiNews pela Brevo: o formulário dela tem os próprios nomes de campo e não responde para outros sites.
+         Por isso o pedido vai em "no-cors", e a inscrição só vale depois que a pessoa confirma no e-mail que chega. */
+      var brevo = /^https:\/\/[a-z0-9-]+\.sibforms\.com\/serve\//.test(destino);
+      var dados = brevo ? new FormData() : new FormData(form);
+      if (brevo) {
+        dados.append('EMAIL', form.elements.email.value.trim());
+        if (form.elements.testes && form.elements.testes.checked) dados.append('TESTES', '1');
+        dados.append('email_address_check', '');
+        dados.append('locale', 'pt');
+        dados.append('html_type', 'simple');
+      } else {
+        dados.append('origem', window.location.href);
+        if (form.getAttribute('data-assunto')) dados.append('assunto', form.getAttribute('data-assunto'));
+      }
+      fetch(destino, brevo ? { method: 'POST', mode: 'no-cors', body: dados } : { method: 'POST', body: dados, headers: { 'Accept': 'application/json' } })
         .then(function (r) {
           if (!(r.ok || r.type === 'opaque')) throw new Error('falha');
           estado(form, 'sucesso', cfg.sucesso);
